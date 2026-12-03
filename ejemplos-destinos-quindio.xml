@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0"
+	xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+	<title>Guía Viajero - Ejemplos turísticos del Quindío</title>
+	<link>https://guiaviajero.com</link>
+	<description>Fichas de ejemplo para revisar antes de publicar</description>
+	<pubDate>Sat, 21 Nov 2026 22:20:00 +0000</pubDate>
+	<language>es-CO</language>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>https://guiaviajero.com</wp:base_site_url>
+	<wp:base_blog_url>https://guiaviajero.com</wp:base_blog_url>
+	<item>
+		<title>Valle del Cocora: caminata entre palmas de cera</title>
+		<link>https://guiaviajero.com/destinos/valle-del-cocora-caminata/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910001</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>En las montañas de Salento, el Valle del Cocora reúne praderas, bosque andino y palmas de cera, árbol nacional de Colombia. Es una opción para disfrutar el paisaje y recorrer senderos de distinta duración.</p><p>Antes de salir, confirma accesos, condiciones del clima, reglas de conservación y tarifas de los predios o recorridos. Sigue los senderos señalizados y respeta las áreas privadas.</p><p><strong>Referencia:</strong> <a href="https://www.salento-quindio.gov.co/turismo/valle-del-cocora">Alcaldía de Salento</a>. <em>Verifica la información de visita antes de viajar.</em></p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Explora el paisaje de palmas de cera y montañas del Valle del Cocora, cerca de Salento.]]></excerpt:encoded>
+		<wp:post_id>910001</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>valle-del-cocora-caminata</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="salento"><![CDATA[Salento]]></category>
+		<category domain="tipo_destino" nicename="naturaleza"><![CDATA[Naturaleza]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[Valle del Cocora, Salento, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[Verifica accesos y horarios vigentes antes de viajar.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[Consultar tarifas vigentes de acceso y recorridos.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[Medio día o jornada completa, según el recorrido.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=Valle%20del%20Cocora%20Salento%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://www.salento-quindio.gov.co/turismo/valle-del-cocora]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>Jardín Botánico del Quindío: naturaleza y conservación</title>
+		<link>https://guiaviajero.com/destinos/jardin-botanico-del-quindio/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910002</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>El Jardín Botánico del Quindío es un centro de ciencia dedicado a la conservación ecológica, la investigación y la educación ambiental. Sus colecciones y recorridos permiten acercarse a la biodiversidad de la región.</p><p>Consulta en el sitio del Jardín las condiciones de ingreso, recorridos disponibles y contribuciones vigentes. Planea la visita con tiempo y sigue las indicaciones del equipo de conservación.</p><p><strong>Referencia:</strong> <a href="https://jardinbotanicoquindio.org/">Jardín Botánico del Quindío</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Un recorrido de naturaleza y aprendizaje en el centro de conservación ecológica del Quindío.]]></excerpt:encoded>
+		<wp:post_id>910002</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>jardin-botanico-del-quindio</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="calarca"><![CDATA[Calarcá]]></category>
+		<category domain="tipo_destino" nicename="naturaleza"><![CDATA[Naturaleza]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[Calarcá, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[El sitio oficial informa horarios de visita; confirma disponibilidad antes de ir.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[Consultar contribución vigente en el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[Consultar duración de los recorridos disponibles.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=Jardin%20Botanico%20del%20Quindio%20Calarca]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://jardinbotanicoquindio.org/]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>Canopea en PANACA: aventura sobre el Paisaje Cafetero</title>
+		<link>https://guiaviajero.com/destinos/canopea-panaca/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910003</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>Canopea es una actividad de canopy dentro de PANACA, en Quimbaya. El parque describe un vuelo de aventura sobre el Paisaje Cafetero y publica requisitos de edad, estatura y peso.</p><p>Es una actividad con restricciones. Revisa las condiciones de seguridad, horarios de salida, disponibilidad y tarifas en la página oficial antes de planearla.</p><p><strong>Referencia:</strong> <a href="https://panaca.co/">PANACA Quindío</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Una experiencia de canopy en PANACA, sujeta a requisitos y condiciones de seguridad.]]></excerpt:encoded>
+		<wp:post_id>910003</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>canopea-panaca</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="quimbaya"><![CDATA[Quimbaya]]></category>
+		<category domain="tipo_destino" nicename="aventura"><![CDATA[Aventura]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[PANACA, Quimbaya, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[Consulta horarios y disponibilidad de la actividad en el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[Consultar tarifa y requisitos vigentes en PANACA.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[El sitio oficial indica aproximadamente 25 minutos de vuelo.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=PANACA%20Quimbaya%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://panaca.co/]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>Adrenalina entre cafetales en el Parque del Café</title>
+		<link>https://guiaviajero.com/destinos/adrenalina-parque-del-cafe/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910004</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>En Montenegro, el Parque del Café combina atractivos culturales con atracciones mecánicas y experiencias de adrenalina en un entorno de cafetales. Esta ficha propone el parque como plan para quienes buscan un día activo.</p><p>Las atracciones pueden tener límites de estatura, condiciones de operación y horarios propios. Verifica la información del parque y el pasaporte que mejor se ajuste a tu visita.</p><p><strong>Referencia:</strong> <a href="https://parquedelcafe.co/">Sitio oficial del Parque del Café</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Combina atracciones mecánicas y paisaje cafetero en Montenegro; consulta requisitos antes de ir.]]></excerpt:encoded>
+		<wp:post_id>910004</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>adrenalina-parque-del-cafe</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="montenegro"><![CDATA[Montenegro]]></category>
+		<category domain="tipo_destino" nicename="aventura"><![CDATA[Aventura]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[Montenegro, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[Consulta calendario, horarios y operación de atracciones en el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[Consultar pasaportes y tarifas vigentes en el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[Se recomienda reservar una jornada para recorrer el parque.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=Parque%20del%20Cafe%20Montenegro%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://parquedelcafe.co/]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>Recuca: recorrido para vivir la cultura del café</title>
+		<link>https://guiaviajero.com/destinos/recuca-recorrido-del-cafe/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910005</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>En Recuca, en Calarcá, el recorrido cafetero invita a caminar entre cafetales, conocer la cosecha y algunas etapas del proceso del grano, y acercarse a tradiciones del campo quindiano.</p><p>El sitio oficial publica horarios, duración y pasaportes, que pueden cambiar. Confirma la disponibilidad y reserva directamente antes de la visita.</p><p><strong>Referencia:</strong> <a href="https://recuca.com/">Recuca, Recorrido de la Cultura Cafetera</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Conoce el cultivo, la cosecha y la cultura cafetera en una experiencia de finca en Calarcá.]]></excerpt:encoded>
+		<wp:post_id>910005</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>recuca-recorrido-del-cafe</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="calarca"><![CDATA[Calarcá]]></category>
+		<category domain="tipo_destino" nicename="cafe-y-gastronomia"><![CDATA[Café y gastronomía]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[Calarcá, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[El sitio oficial indica recorridos durante el día; confirma los horarios vigentes.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[Consultar pasaportes y tarifas vigentes en el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[Aproximadamente 3 horas, según el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=Recuca%20Calarca%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://recuca.com/]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>Terraza San Alberto: café de origen en Buenavista</title>
+		<link>https://guiaviajero.com/destinos/terraza-san-alberto-buenavista/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910006</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>La Terraza San Alberto ofrece una parada para descubrir el café de origen de la marca en Buenavista. Su sitio oficial ubica el local a unos 200 metros de la plaza del municipio y presenta experiencias cafeteras.</p><p>Consulta directamente con el establecimiento los horarios, la disponibilidad de experiencias y las tarifas vigentes.</p><p><strong>Referencia:</strong> <a href="https://cafesanalberto.com.co/">Café San Alberto</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Una experiencia para acercarse al café de origen en la Terraza San Alberto, Buenavista.]]></excerpt:encoded>
+		<wp:post_id>910006</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>terraza-san-alberto-buenavista</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="buenavista"><![CDATA[Buenavista]]></category>
+		<category domain="tipo_destino" nicename="cafe-y-gastronomia"><![CDATA[Café y gastronomía]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[A unos 200 metros de la plaza de Buenavista, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[Consulta el horario vigente antes de desplazarte.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[Consultar precios y disponibilidad directamente con el establecimiento.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[Depende de la experiencia seleccionada.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=Terraza%20San%20Alberto%20Buenavista%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://cafesanalberto.com.co/]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>Filandia: recorrido por sus calles y arquitectura</title>
+		<link>https://guiaviajero.com/destinos/centro-historico-filandia/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910007</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>Filandia invita a recorrer a pie sus calles coloridas y su arquitectura tradicional, con pausas en cafés, talleres y miradores del municipio. La visita permite acercarse a la identidad del Paisaje Cultural Cafetero.</p><p>Respeta los espacios residenciales y consulta localmente qué lugares están abiertos durante tu visita.</p><p><strong>Referencia:</strong> <a href="https://turismoquindio.com/sitios-turisticos-en-el-quindio/">Guía turística del Quindío</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Camina por las calles y la arquitectura tradicional de Filandia, con tiempo para sus cafés y miradores.]]></excerpt:encoded>
+		<wp:post_id>910007</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>centro-historico-filandia</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="filandia"><![CDATA[Filandia]]></category>
+		<category domain="tipo_destino" nicename="cultura"><![CDATA[Cultura]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[Centro de Filandia, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[Recorrido a pie por espacios públicos; confirma la apertura de comercios y atractivos.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[El recorrido por el espacio público es libre; los servicios y atractivos pueden tener tarifas propias.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[2 a 4 horas, según las paradas elegidas.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=Centro%20Filandia%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://turismoquindio.com/sitios-turisticos-en-el-quindio/]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>Salento: paseo por el centro histórico</title>
+		<link>https://guiaviajero.com/destinos/centro-historico-salento/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910008</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>Un paseo por el centro de Salento permite disfrutar sus calles, fachadas coloridas y comercios locales. El municipio es también un punto de partida habitual para organizar la visita al Valle del Cocora.</p><p>Recorre el pueblo con calma, respeta la vida cotidiana de sus habitantes y confirma horarios de los atractivos o servicios que quieras visitar.</p><p><strong>Referencia:</strong> <a href="https://turismoquindio.com/sitios-turisticos-en-el-quindio/">Guía turística del Quindío</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Descubre a pie las calles y fachadas de Salento y conoce el ambiente de su centro.]]></excerpt:encoded>
+		<wp:post_id>910008</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>centro-historico-salento</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="salento"><![CDATA[Salento]]></category>
+		<category domain="tipo_destino" nicename="cultura"><![CDATA[Cultura]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[Centro de Salento, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[Espacio público; confirma horarios de comercios y atractivos particulares.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[El recorrido por el espacio público es libre; los servicios pueden tener tarifas propias.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[3 a 4 horas, según las paradas elegidas.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=Centro%20Salento%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://www.salento-quindio.gov.co/]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>Parque del Café: un día para compartir en familia</title>
+		<link>https://guiaviajero.com/destinos/parque-del-cafe-en-familia/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910009</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>El Parque del Café ofrece una jornada que combina atractivos culturales, paisaje cafetero y entretenimiento para distintos integrantes de la familia. Sus pasaportes y atracciones tienen condiciones particulares.</p><p>Antes de comprar, revisa la información oficial sobre calendario, estaturas, accesibilidad y atracciones incluidas para escoger el plan adecuado.</p><p><strong>Referencia:</strong> <a href="https://parquedelcafe.co/">Sitio oficial del Parque del Café</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Una jornada familiar entre cultura cafetera, paisaje y entretenimiento en Montenegro.]]></excerpt:encoded>
+		<wp:post_id>910009</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>parque-del-cafe-en-familia</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="montenegro"><![CDATA[Montenegro]]></category>
+		<category domain="tipo_destino" nicename="en-familia"><![CDATA[En familia]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[Montenegro, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[Consulta el calendario y horarios de operación en el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[Consultar pasaportes y tarifas vigentes en el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[Se recomienda reservar una jornada para recorrer el parque.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=Parque%20del%20Cafe%20Montenegro%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://parquedelcafe.co/]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>PANACA: un día de campo para toda la familia</title>
+		<link>https://guiaviajero.com/destinos/panaca-en-familia/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910010</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>PANACA, en Quimbaya, es un parque temático agropecuario con estaciones temáticas, presentaciones y actividades de interacción con animales. Su propuesta acerca a visitantes de distintas edades a la vida del campo.</p><p>Consulta horarios de presentaciones, recomendaciones para interactuar con los animales y condiciones de ingreso en el sitio oficial.</p><p><strong>Referencia:</strong> <a href="https://panaca.co/">Sitio oficial de PANACA</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Un plan familiar para aprender y compartir en las estaciones agropecuarias de PANACA.]]></excerpt:encoded>
+		<wp:post_id>910010</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>panaca-en-familia</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="quimbaya"><![CDATA[Quimbaya]]></category>
+		<category domain="tipo_destino" nicename="en-familia"><![CDATA[En familia]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[PANACA, Quimbaya, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[Confirma días de apertura y horarios de presentaciones en el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[Consultar pasaportes y tarifas vigentes en el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[Se recomienda reservar una jornada completa.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=PANACA%20Quimbaya%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://panaca.co/]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>Bio Spa &amp; Wellness: una pausa entre el bosque</title>
+		<link>https://guiaviajero.com/destinos/bio-spa-wellness/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910011</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>Bio Spa &amp; Wellness propone tratamientos y actividades de bienestar inspirados en la naturaleza, incluyendo prácticas como yoga y meditación. El establecimiento indica que es posible reservar experiencias sin alojarse en el hotel.</p><p>Confirma directamente qué servicios están disponibles, sus requisitos, horarios y precios antes de desplazarte.</p><p><strong>Referencia:</strong> <a href="https://biohabitathotel.com/bio-spa-wellness/">Bio Habitat Hotel · Spa &amp; Wellness</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Tratamientos y actividades de bienestar en un entorno natural del Quindío.]]></excerpt:encoded>
+		<wp:post_id>910011</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>bio-spa-wellness</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="circasia"><![CDATA[Circasia]]></category>
+		<category domain="tipo_destino" nicename="bienestar"><![CDATA[Bienestar]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[Zona rural de Circasia, Quindío; confirmar ubicación exacta con el establecimiento.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[Reserva y confirma disponibilidad directamente con el establecimiento.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[Consultar servicios y tarifas vigentes con Bio Habitat.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[Depende del tratamiento o actividad seleccionada.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=Bio%20Habitat%20Hotel%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://biohabitathotel.com/bio-spa-wellness/]]></wp:meta_value></wp:postmeta>
+	</item>
+	<item>
+		<title>Recuca: experiencia del cacao y chocolaterapia</title>
+		<link>https://guiaviajero.com/destinos/recuca-experiencia-del-cacao/</link>
+		<dc:creator><![CDATA[oscararenas]]></dc:creator>
+		<guid isPermaLink="false">https://guiaviajero.com/?post_type=destino&#038;p=910012</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>La experiencia del cacao de Recuca combina un recorrido por el cultivo y la transformación del fruto con una actividad de chocolaterapia y una degustación. Es una alternativa tranquila para conocer otro producto de la región.</p><p>La duración, los horarios y las tarifas pueden cambiar; confirma los detalles y reserva en el sitio oficial.</p><p><strong>Referencia:</strong> <a href="https://recuca.com/">Recuca, actividades del cacao</a>.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Conoce el cacao y su transformación en una experiencia sensorial de Recuca, en Calarcá.]]></excerpt:encoded>
+		<wp:post_id>910012</wp:post_id>
+		<wp:post_date>2026-11-21 17:20:00</wp:post_date>
+		<wp:post_date_gmt>2026-11-21 22:20:00</wp:post_date_gmt>
+		<wp:comment_status>closed</wp:comment_status>
+		<wp:ping_status>closed</wp:ping_status>
+		<wp:post_name>recuca-experiencia-del-cacao</wp:post_name>
+		<wp:status>draft</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>destino</wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="municipio" nicename="calarca"><![CDATA[Calarcá]]></category>
+		<category domain="tipo_destino" nicename="bienestar"><![CDATA[Bienestar]]></category>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_direccion]]></wp:meta_key><wp:meta_value><![CDATA[Calarcá, Quindío]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_horario]]></wp:meta_key><wp:meta_value><![CDATA[Confirma horarios y disponibilidad del tour en el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_precio]]></wp:meta_key><wp:meta_value><![CDATA[Consultar tarifa y reserva vigentes en Recuca.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_duracion]]></wp:meta_key><wp:meta_value><![CDATA[Aproximadamente 3 horas y 30 minutos, según el sitio oficial.]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_mapa]]></wp:meta_key><wp:meta_value><![CDATA[https://www.google.com/maps/search/?api=1&query=Recuca%20Calarca%20Quindio]]></wp:meta_value></wp:postmeta>
+		<wp:postmeta><wp:meta_key><![CDATA[_gv_web]]></wp:meta_key><wp:meta_value><![CDATA[https://recuca.com/]]></wp:meta_value></wp:postmeta>
+	</item>
+</channel>
+</rss>

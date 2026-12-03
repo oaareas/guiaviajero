@@ -1,0 +1,7 @@
+# Configuración local del editor (incluye datos del servidor FTP)
+.vscode/
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
