@@ -21,7 +21,7 @@
 }
 .gvd *, .gvd *::before, .gvd *::after { box-sizing: border-box; min-width: 0; }
 .gvd h1, .gvd h2, .gvd h3 { font-family: var(--gvd-serif); font-weight: 500; color: var(--gvd-green); letter-spacing: -.02em; line-height: 1.1; }
-.gvd a { color: inherit; }
+.gvd :where(a) { color: inherit; }
 .gvd :focus-visible { outline: 2px solid var(--gvd-orange-text); outline-offset: 3px; }
 .gvd-i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
