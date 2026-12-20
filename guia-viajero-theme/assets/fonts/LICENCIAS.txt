@@ -1,0 +1,4 @@
+Baloo 2 — Copyright 2019 The Baloo Project Authors. SIL Open Font License 1.1.
+Nunito Sans — Copyright 2016 The Nunito Sans Project Authors. SIL Open Font License 1.1.
+Texto de la licencia: https://openfontlicense.org/open-font-license-official-text/
+Archivos obtenidos de Google Fonts (subconjunto latino, WOFF2 variable).

@@ -4,17 +4,26 @@
  *
  * @package GuiaViajero
  */
+
+$gv_dir_url = guia_viajero_directory_url();
+$gv_home    = home_url( '/' );
+$gv_cats    = guia_viajero_place_terms( 'categoria_establecimiento' );
 ?>
 <footer class="site-footer">
+	<div class="flag-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
 	<div class="container footer-main">
 		<div class="footer-brand">
-			<a class="brand-link brand-link-light" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<span class="brand-mark" aria-hidden="true">
-					<svg viewBox="0 0 42 42" fill="none"><path d="M21 3.5 24.9 17l13.6 4-13.6 4L21 38.5 17.1 25 3.5 21l13.6-4L21 3.5Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="21" cy="21" r="3.6" fill="currentColor"/></svg>
-				</span>
-				<span class="brand-name"><?php bloginfo( 'name' ); ?><small><?php esc_html_e( 'Rutas con sentido', 'guia-viajero' ); ?></small></span>
-			</a>
-			<p><?php esc_html_e( 'Lugares que se quedan contigo. Una guía local para descubrir el corazón verde de Colombia.', 'guia-viajero' ); ?></p>
+			<span class="logo-disc"><img src="<?php echo esc_url( guia_viajero_asset( 'img/guia-viajero-logo.webp' ) ); ?>" width="54" height="54" alt="<?php echo esc_attr( guia_viajero_brand_name() ); ?>"></span>
+			<p><?php esc_html_e( 'Guía Viajero conecta a quienes visitan el Quindío con los lugares que lo hacen especial.', 'guia-viajero' ); ?></p>
+		</div>
+		<div class="footer-links">
+			<h2><?php esc_html_e( 'Directorio', 'guia-viajero' ); ?></h2>
+			<ul>
+				<?php foreach ( array_slice( $gv_cats, 0, 4 ) as $gv_cat ) : ?>
+					<li><a href="<?php echo esc_url( get_term_link( $gv_cat ) ); ?>"><?php echo esc_html( $gv_cat->name ); ?></a></li>
+				<?php endforeach; ?>
+				<li><a href="<?php echo esc_url( $gv_dir_url ); ?>"><?php esc_html_e( 'Todo el directorio', 'guia-viajero' ); ?></a></li>
+			</ul>
 		</div>
 		<div class="footer-links">
 			<h2><?php esc_html_e( 'Explora', 'guia-viajero' ); ?></h2>
@@ -22,21 +31,28 @@
 				<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'depth' => 1 ) ); ?>
 			<?php else : ?>
 				<ul>
-					<li><a href="<?php echo esc_url( get_post_type_archive_link( 'destino' ) ); ?>"><?php esc_html_e( 'Todos los destinos', 'guia-viajero' ); ?></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/' ) . '#experiencias' ); ?>"><?php esc_html_e( 'Experiencias', 'guia-viajero' ); ?></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/' ) . '#sobre-la-guia' ); ?>"><?php esc_html_e( 'Sobre la guía', 'guia-viajero' ); ?></a></li>
+					<li><a href="<?php echo esc_url( $gv_home . '#municipios' ); ?>"><?php esc_html_e( 'Municipios', 'guia-viajero' ); ?></a></li>
+					<li><a href="<?php echo esc_url( $gv_home . '#planea' ); ?>"><?php esc_html_e( 'Planea tu viaje', 'guia-viajero' ); ?></a></li>
+					<?php if ( post_type_exists( 'destino' ) ) : ?>
+						<li><a href="<?php echo esc_url( get_post_type_archive_link( 'destino' ) ); ?>"><?php esc_html_e( 'Destinos', 'guia-viajero' ); ?></a></li>
+					<?php endif; ?>
 				</ul>
 			<?php endif; ?>
 		</div>
-		<div class="footer-note">
-			<span class="footer-kicker"><?php esc_html_e( 'Viaja despacio. Mira de cerca.', 'guia-viajero' ); ?></span>
-			<p><?php esc_html_e( 'Apoya a quienes hacen especial cada rincón del Quindío.', 'guia-viajero' ); ?></p>
-			<a class="footer-up" href="#top" aria-label="<?php esc_attr_e( 'Volver arriba', 'guia-viajero' ); ?>">↑</a>
+		<div class="footer-links">
+			<h2><?php echo esc_html( guia_viajero_brand_name() ); ?></h2>
+			<ul>
+				<li><a href="<?php echo esc_url( $gv_home . '#negocios' ); ?>"><?php esc_html_e( 'Registra tu negocio', 'guia-viajero' ); ?></a></li>
+				<?php if ( get_privacy_policy_url() ) : ?>
+					<li><a href="<?php echo esc_url( get_privacy_policy_url() ); ?>"><?php esc_html_e( 'Privacidad', 'guia-viajero' ); ?></a></li>
+				<?php endif; ?>
+				<li><a href="#top"><?php esc_html_e( 'Volver arriba ↑', 'guia-viajero' ); ?></a></li>
+			</ul>
 		</div>
 	</div>
 	<div class="container footer-bottom">
-		<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></span>
-		<span><?php esc_html_e( 'Hecho para descubrir el Quindío', 'guia-viajero' ); ?> <span aria-hidden="true">♥</span></span>
+		<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( guia_viajero_brand_name() ); ?> · <?php esc_html_e( 'Quindío, Colombia', 'guia-viajero' ); ?></span>
+		<span><?php esc_html_e( 'Datos de establecimientos: Registro Nacional de Turismo y fuentes oficiales', 'guia-viajero' ); ?></span>
 	</div>
 </footer>
 <?php wp_footer(); ?>
