@@ -105,8 +105,16 @@ function gvd_track( $event, $action, $post_id ) {
 	return sprintf( 'data-gvd-event="%s" data-gvd-action="%s" data-gvd-id="%d"', esc_attr( $event ), esc_attr( $action ), (int) $post_id );
 }
 
+/**
+ * ¿Hay que cargar estilos, iconos y scripts del directorio en esta vista?
+ * Un tema puede activarlo en otras páginas que muestran tarjetas (por ejemplo, su portada) con el filtro gvd_load_assets.
+ */
+function gvd_load_assets() {
+	return (bool) apply_filters( 'gvd_load_assets', gvd_is_directory() );
+}
+
 function gvd_enqueue() {
-	if ( ! gvd_is_directory() ) {
+	if ( ! gvd_load_assets() ) {
 		return;
 	}
 	wp_enqueue_style( 'gvd-directorio', GVD_URL . 'assets/css/directorio.css', array(), GVD_VERSION );
@@ -137,7 +145,7 @@ function gvd_body_class( $classes ) {
 add_filter( 'body_class', 'gvd_body_class' );
 
 function gvd_sprite() {
-	if ( ! gvd_is_directory() ) {
+	if ( ! gvd_load_assets() ) {
 		return;
 	}
 	include GVD_DIR . 'templates/sprite.php';
