@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directorio Guía Viajero: prototipo</title>
+<meta name="claude:search" content="Prototipo navegable de un directorio de establecimientos del Quindío: página de archivo con buscador, filtros por municipio y categoría y botón cargar más, tarjetas compactas con acciones de contacto y ficha completa tipo tarjeta de presentación digital con bloque para compartir. Estilo editorial en verde bosque, crema y terracota. Datos ficticios.">
+<style>
+:root{color-scheme:light;--green:#173c32;--green-deep:#102c25;--green-soft:#315b4a;--cream:#f7f5ef;--paper:#fffefa;--ink:#1d2924;--text:#3d4741;--muted:#5f675f;--line:#e4e6de;--orange:#d4774c;--orange-text:#a9522c;--yellow:#e9bd57;--serif:Georgia,"Times New Roman",serif;--sans:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;--shadow:0 8px 25px rgba(32,49,39,.045);--shadow-h:0 16px 35px rgba(32,49,39,.11)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--orange-text);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--green);letter-spacing:-.02em;line-height:1.1}
+
+/* encabezado del sitio (del tema actual) */
+.top{background:var(--green-deep);color:#e9ece5;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.top .wrap{display:flex;justify-content:space-between;min-height:34px;align-items:center;gap:12px}
+.top i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--yellow);margin-right:9px;vertical-align:1px}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:20px}
+.brand{display:inline-flex;gap:10px;align-items:center;text-decoration:none}
+.brand svg{width:38px;height:38px;color:var(--orange)}
+.brand b{font-family:var(--serif);font-size:20px;color:var(--green);line-height:1.05}
+.brand small{display:block;margin-top:4px;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;gap:28px;font-size:14px;font-weight:600;color:#4a544e}
+.nav a{text-decoration:none}.nav a[aria-current]{color:var(--orange-text)}
+@media(max-width:760px){.nav{display:none}.top .wrap span:last-child{display:none}}
+
+/* archivo */
+.band{background:var(--green);color:#fff;padding:56px 0 64px}
+.band p.k{margin:0 0 12px;color:#f0d99c;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.band h1{color:#fff;margin:0;font-size:clamp(40px,6vw,64px);letter-spacing:-.045em}
+.band h1 em{color:var(--yellow);font-weight:400}
+.band p.l{max-width:560px;margin:16px 0 0;color:#d9e3da;font-size:17px}
+.filters{position:relative;margin-top:-34px;background:#fff;box-shadow:var(--shadow-h);padding:16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.f label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.f input,.f select{width:100%;height:48px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 14px;font-size:16px;border-radius:0}
+.f input:focus,.f select:focus{border-color:var(--green);outline:2px solid var(--green);outline-offset:-1px}
+.s{position:relative}.s svg{position:absolute;left:14px;bottom:15px;color:var(--orange)}.s input{padding-left:42px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border:1px solid var(--green);background:var(--green);color:#fff;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--green-soft);border-color:var(--green-soft)}
+.btn.o{background:transparent;color:var(--green)}.btn.o:hover{background:var(--green);color:#fff}
+.btn.sm{min-height:44px;padding:0 14px}
+@media(max-width:860px){.filters{grid-template-columns:1fr 1fr}.filters .s{grid-column:1/-1}.filters .btn{grid-column:1/-1}}
+@media(max-width:520px){.filters{grid-template-columns:1fr}}
+.meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:28px 0 18px;color:var(--muted);font-size:14px}
+.meta b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:24px;align-items:start}
+.more{display:flex;flex-direction:column;align-items:center;gap:10px;margin:40px 0 0;color:var(--muted);font-size:14px}
+.bar{width:180px;height:3px;background:var(--line)}.bar i{display:block;height:100%;background:var(--orange)}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;background:#fff;border:1px solid var(--line)}
+.empty svg{width:40px;height:40px;color:var(--orange)}
+.empty h2{margin:10px 0 6px;font-size:30px}.empty p{margin:0 auto 18px;max-width:440px;color:var(--text)}
+.sample{font-size:13px;color:var(--muted);margin:20px 0 0}
+
+/* tarjeta compacta */
+.card{position:relative;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.card:focus-within{transform:translateY(-3px);box-shadow:var(--shadow-h)}
+.card .bd{padding:24px 22px 20px;display:flex;flex-direction:column;gap:15px}
+.tag-ej{position:absolute;top:0;right:0;background:var(--cream);color:var(--muted);font-size:12px;font-weight:700;padding:3px 9px}
+.hd{display:flex;gap:14px;align-items:center}
+.mono{width:56px;height:56px;flex:none;display:grid;place-items:center;font:24px var(--serif);background:var(--green);color:var(--yellow)}
+.mono.alt{background:#fff;color:var(--green);border:1px solid var(--green)}
+.card h3{margin:0;font-size:24px}
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:0}
+.cat{display:block;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--orange-text)}
+.desc{margin:0;font-size:15px;line-height:1.55;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rows{display:flex;flex-direction:column;gap:7px;font-size:15px;color:var(--text)}
+.rows span{display:flex;gap:10px;align-items:center}.rows svg{color:var(--orange);width:16px;height:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--green)}
+.chips span{background:var(--cream);padding:5px 10px}
+.soc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.soc>span{margin-right:6px}
+.ib{position:relative;z-index:1;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);color:var(--green);background:#fff;transition:background .2s,color .2s,border-color .2s;cursor:pointer}
+.ib:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.acts .btn{position:relative;z-index:1;min-height:44px;padding:0 10px}
+.foot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:13px 22px;font-size:14px;font-weight:700;color:var(--green);text-decoration:none}
+.foot span{color:var(--orange);transition:transform .2s}.foot:hover span{transform:translateX(3px)}
+
+/* ficha */
+.fband{background:var(--green);padding:28px 0 0}
+.back{display:inline-flex;gap:8px;align-items:center;min-height:44px;color:#f3ead4;font-size:14px;font-weight:600;text-decoration:none}
+.back:hover{color:var(--yellow)}
+.bizcard{position:relative;background:#fff;margin-top:12px;transform:translateY(48px);box-shadow:var(--shadow-h);padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.bizcard .mono{width:clamp(72px,9vw,104px);height:clamp(72px,9vw,104px);font-size:clamp(30px,4vw,44px)}
+.bizcard h1{margin:0;font-size:clamp(34px,5vw,54px);letter-spacing:-.04em;line-height:1.02}
+.bizcard .cat{font-size:13px;margin-top:10px}
+.bizcard p.d{margin:16px 0 0;max-width:640px;font-size:17px;color:var(--text)}
+.bizcard .acts{margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(150px,max-content))}
+@media(max-width:560px){.bizcard{grid-template-columns:1fr}.bizcard .acts{grid-template-columns:1fr 1fr}}
+.fbody{padding:96px 0 72px;background:var(--paper)}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+@media(min-width:901px){.aside{position:sticky;top:20px}}
+.sec{border-top:1px solid var(--line);padding:26px 0}
+.sec:first-child{border-top:0;padding-top:0}
+.sec h2{margin:0 0 16px;font-size:28px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.li{display:flex;gap:12px;align-items:center;min-height:56px;padding:10px 14px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
+a.li:hover{border-color:var(--green);background:var(--cream)}
+.li svg{color:var(--orange)}
+.li small{display:block;font-size:13px;color:var(--muted);line-height:1.3}
+.li b{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right;color:var(--text)}
+.hours tr.today td{font-weight:700;color:var(--green)}
+.note{margin:0;color:var(--text);font-size:16px}
+.panel{background:var(--cream);border:1px solid var(--line);padding:24px}
+.panel+.panel{margin-top:20px}
+.panel h2{margin:0 0 14px;font-size:24px}
+.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.share .btn{min-height:44px;padding:0 8px;font-size:13px}
+.copy{display:flex;margin-top:10px}
+.copy input{flex:1;height:44px;border:1px solid var(--line);border-right:0;padding:0 12px;font-size:14px;color:var(--text);background:#fff}
+.og{margin-top:18px;background:#fff;border:1px solid var(--line)}
+.og .img{aspect-ratio:1.91/1;background:var(--green);color:#fff;padding:7% 8%;display:flex;flex-direction:column;justify-content:space-between}
+.og .img .r{display:flex;align-items:center;gap:14px}
+.og .img .mono{width:52px;height:52px;font-size:22px;background:var(--yellow);color:var(--green)}
+.og .img b{font:500 clamp(20px,2.6vw,28px)/1.05 var(--serif);letter-spacing:-.02em}
+.og .img small{display:block;color:#f0d99c;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+.og .img .gv{display:flex;align-items:center;gap:8px;font:700 14px var(--serif);color:#fff}
+.og .img .gv svg{width:22px;height:22px;color:var(--yellow)}
+.og .txt{padding:10px 14px 12px;font-size:13px;color:var(--muted);line-height:1.4}
+.og .txt b{display:block;color:var(--ink);font-size:15px}
+.mbar{display:none}
+@media(max-width:700px){.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,254,250,.97);border-top:1px solid var(--line)}.mbar .btn{min-height:48px}body.has-mbar{padding-bottom:76px}}
+
+/* pie */
+.sfoot{background:var(--green-deep);color:#bdc9bf;font-size:14px;padding:36px 0}
+.sfoot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.sfoot .brand b{color:#fff}.sfoot .brand small{color:#b9c9bd}.sfoot .brand svg{color:var(--yellow)}
+details.dev{margin-top:48px;border:1px solid var(--line);background:#fff;padding:0 20px}
+details.dev summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;color:var(--green)}
+details.dev ul{margin:0 0 18px;padding-left:20px;color:var(--text);font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:50;max-width:min(520px,calc(100% - 32px));background:var(--ink);color:#fff;padding:12px 16px;font-size:14px;box-shadow:var(--shadow-h);transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+body.has-mbar .toast{bottom:92px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}.card:hover,.card:focus-within{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 42 42"><path d="M21 3.5 24.9 17l13.6 4-13.6 4L21 38.5 17.1 25 3.5 21l13.6-4L21 3.5Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="21" cy="21" r="3.6" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z"/><path d="M9.5 9.5c.3 1.8 2.2 3.8 4.5 4.5"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 8H16V4.5h-2.2A3.8 3.8 0 0 0 10 8.3V11H8v3.5h2V20h3.5v-5.5h2.3l.5-3.5h-2.8V8.8c0-.5.4-.8 1-.8Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.5 4.5 3.5 11.2l5.6 1.9 2 5.9 3.1-3.6 4.6 3.4 1.7-14.3Z"/><path d="m9.1 13.1 8-5.7"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.5 2.6 2.4 4.3 5 4.5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4.5 4.5 19.5 19.5M19.5 4.5l-6.2 6.9M10.7 13.1 4.5 19.5"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.5 5.3 3.5 8.5s-1 6.1-3.5 8.5c-2.5-2.4-3.5-5.3-3.5-8.5s1-6.1 3.5-8.5Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13ZM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5v-13Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<a class="sr" href="#main">Saltar al contenido</a>
+<div class="top"><div class="wrap"><span><i></i>Directorio de establecimientos</span><span>Quindío, Colombia</span></div></div>
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="#directorio"><svg aria-hidden="true"><use href="#i-mark"/></svg><b>Guía Viajero<small>Rutas con sentido</small></b></a>
+  <nav class="nav" aria-label="Principal"><a href="#directorio">Inicio</a><a href="#directorio" aria-current="page">Directorio</a><a href="#directorio">Municipios</a><a href="#directorio">Planear viaje</a></nav>
+</div></header>
+
+<main id="main">
+  <section id="v-dir">
+    <div class="band"><div class="wrap">
+      <p class="k">Directorio</p>
+      <h1 id="dir-h" tabindex="-1">Dónde comer, dormir y <em>vivir</em> el Quindío</h1>
+      <p class="l">Encuentra establecimientos por nombre, municipio o categoría y contáctalos directamente.</p>
+    </div></div>
+    <div class="wrap">
+      <form class="filters" id="filters" role="search" aria-label="Filtrar establecimientos">
+        <div class="f s"><label for="q">Buscar por nombre</label><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Ej. café, hostal, fogón" autocomplete="off"></div>
+        <div class="f"><label for="mun">Municipio</label><select id="mun"></select></div>
+        <div class="f"><label for="cat">Categoría</label><select id="cat"></select></div>
+        <button class="btn o" type="reset" id="clear">Limpiar filtros</button>
+      </form>
+      <div class="meta"><p id="count" aria-live="polite" style="margin:0"></p><span>Datos ficticios de ejemplo</span></div>
+      <div class="grid" id="grid"></div>
+      <div class="more" id="more"></div>
+      <details class="dev">
+        <summary>Notas para el desarrollo en WordPress</summary>
+        <ul>
+          <li>Cada tarjeta es un <code>&lt;article&gt;</code>; el enlace del nombre se extiende a toda la tarjeta con <code>::after</code> y los botones quedan encima (<code>z-index</code>), así funcionan por separado.</li>
+          <li>Un bloque solo se imprime si su campo tiene valor: descripción, teléfono, WhatsApp, servicios (máx. 3) y redes principales (Facebook, Instagram, Telegram; WhatsApp va como botón).</li>
+          <li>Botón principal: WhatsApp si existe; si no, Llamar. Secundario: Cómo llegar (Google Maps con la dirección o coordenadas).</li>
+          <li>Buscador y filtros se mapean a <code>s</code>, taxonomía <code>municipio</code> y taxonomía de categoría; «Cargar más» de 6 en 6 con paginación real como respaldo sin JavaScript.</li>
+          <li>La ficha muestra todas las redes y servicios disponibles, bloque Compartir y etiquetas Open Graph con imagen 1200×630 generada.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="v-ficha" hidden></section>
+</main>
+
+<footer class="sfoot" style="margin-top:72px"><div class="wrap">
+  <a class="brand" href="#directorio"><svg aria-hidden="true"><use href="#i-mark"/></svg><b>Guía Viajero<small>Rutas con sentido</small></b></a>
+  <span>Prototipo de diseño · no conectado a WordPress</span>
+</div></footer>
+<div class="mbar" id="mbar" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const MUNS=['Armenia','Buenavista','Calarcá','Circasia','Córdoba','Filandia','Génova','La Tebaida','Montenegro','Pijao','Quimbaya','Salento'];
+const CATS=['Café','Gastronomía','Alojamiento','Experiencias','Artesanías','Servicios'];
+const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const PAGE=6;
+// Datos ficticios: nombres, direcciones, números y redes inventados solo para evaluar el diseño.
+const D=[
+{id:'cafe-la-ceiba',n:'Café La Ceiba',c:'Café',m:'Salento',d:'Tostión local y métodos de filtrado frente a la plaza. Barra de cata y granos para llevar.',a:'Calle 0 # 0-00, centro',tel:['+57 606 000 0001'],wa:'+57 300 000 0001',mail:'hola@ejemplo.test',fb:'cafelaceiba.ejemplo',ig:'cafelaceiba.ejemplo',tt:'cafelaceiba.ejemplo',web:'cafelaceiba.ejemplo',menu:1,res:1,sv:['Carta digital','Reservas','Wifi'],h:['7:00 a. m. – 7:00 p. m.','7:00 a. m. – 7:00 p. m.','7:00 a. m. – 7:00 p. m.','7:00 a. m. – 7:00 p. m.','7:00 a. m. – 8:00 p. m.','7:00 a. m. – 8:00 p. m.','8:00 a. m. – 6:00 p. m.'],pay:['Efectivo','Tarjeta','Transferencia'],rec:'Llega antes de las 10:00 a. m. para conseguir mesa en la barra.',dir:'A media cuadra de la plaza principal, junto a la iglesia.',alt:0},
+{id:'hostal-bosque-alto',n:'Hostal Bosque Alto',c:'Alojamiento',m:'Filandia',a:'Vereda Ejemplo, km 0',tel:['+57 606 000 0002'],alt:1},
+{id:'fogon-muestra',n:'Fogón Muestra',c:'Gastronomía',m:'Armenia',d:'Cocina quindiana de leña: frijoles, trucha y postres de la casa.',a:'Carrera 0 # 0-00',tel:['+57 606 000 0003','+57 310 000 0003'],wa:'+57 300 000 0003',fb:'fogonmuestra.ejemplo',ig:'fogonmuestra.ejemplo',tg:'fogonmuestra_ejemplo',menu:1,sv:['Carta digital','Domicilios'],h:['Cerrado','12:00 m. – 9:00 p. m.','12:00 m. – 9:00 p. m.','12:00 m. – 9:00 p. m.','12:00 m. – 10:00 p. m.','12:00 m. – 10:00 p. m.','12:00 m. – 6:00 p. m.'],pay:['Efectivo','Tarjeta'],alt:0},
+{id:'finca-el-mirador-demo',n:'Finca El Mirador Demo',c:'Experiencias',m:'Calarcá',d:'Recorrido por el proceso del café, de la mata a la taza, con vista al valle.',a:'Vereda Demo, finca 0',wa:'+57 300 000 0004',ig:'miradordemo.ejemplo',in:'finca-mirador-demo',res:1,cat:1,sv:['Reservas','Tours guiados'],pay:['Efectivo','Transferencia'],rec:'Lleva zapatos cerrados e impermeable en temporada de lluvias.',alt:1},
+{id:'taller-guadua-ejemplo',n:'Taller Guadua Ejemplo',c:'Artesanías',m:'Filandia',d:'Cestería y objetos en guadua hechos a mano en el taller.',a:'Calle 0 # 0-00, local 0',wa:'+57 300 000 0005',fb:'tallerguadua.ejemplo',ig:'tallerguadua.ejemplo',x:'tallerguadua_ej',cat:1,sv:['Catálogo','Envíos'],alt:0},
+{id:'transportes-ruta-cafe',n:'Transportes Ruta Café',c:'Servicios',m:'Armenia',d:'Traslados al aeropuerto y recorridos privados entre municipios.',tel:['+57 606 000 0006'],wa:'+57 300 000 0006',tg:'rutacafe_ejemplo',web:'rutacafe.ejemplo',res:1,sv:['Reservas','Traslados'],alt:1},
+{id:'casa-de-la-trucha-muestra',n:'Casa de la Trucha Muestra',c:'Gastronomía',m:'Salento',a:'Vía Ejemplo, km 0',tel:['+57 606 000 0007'],fb:'casatrucha.ejemplo',alt:0},
+{id:'glamping-niebla-demo',n:'Glamping Niebla Demo',c:'Alojamiento',m:'Circasia',d:'Domos con vista a la cordillera, desayuno incluido y fogata nocturna.',a:'Vereda Demo, lote 0',wa:'+57 300 000 0008',ig:'glampingniebla.ejemplo',tt:'glampingniebla.ejemplo',res:1,sv:['Reservas','Desayuno','Parqueadero'],pay:['Tarjeta','Transferencia'],alt:1},
+{id:'tostadores-del-valle-ejemplo',n:'Tostadores del Valle Ejemplo',c:'Café',m:'Montenegro',d:'Café de origen con tienda y degustación guiada.',a:'Carrera 0 # 0-00',wa:'+57 300 000 0009',fb:'tostadoresvalle.ejemplo',ig:'tostadoresvalle.ejemplo',tg:'tostadores_ejemplo',cat:1,sv:['Catálogo','Degustación'],alt:0},
+{id:'aventura-cocora-muestra',n:'Aventura Cocora Muestra',c:'Experiencias',m:'Salento',d:'Caminatas guiadas y cabalgatas por senderos de montaña.',a:'Calle 0 # 0-00',wa:'+57 300 000 0010',ig:'aventuracocora.ejemplo',fb:'aventuracocora.ejemplo',res:1,sv:['Reservas','Guías certificados'],alt:1},
+{id:'panaderia-la-espiga-demo',n:'Panadería La Espiga Demo',c:'Gastronomía',m:'Quimbaya',a:'Calle 0 # 0-00',tel:['+57 606 000 0011'],wa:'+57 300 000 0011',alt:0},
+{id:'hotel-plaza-pijao-ejemplo',n:'Hotel Plaza Pijao Ejemplo',c:'Alojamiento',m:'Pijao',d:'Casa de bahareque restaurada a una cuadra del parque.',a:'Carrera 0 # 0-00',tel:['+57 606 000 0012'],mail:'reservas@ejemplo.test',fb:'hotelplaza.ejemplo',web:'hotelplaza.ejemplo',res:1,sv:['Reservas','Desayuno'],alt:1},
+{id:'mercado-campesino-demo',n:'Mercado Campesino Demo',c:'Artesanías',m:'Córdoba',d:'Productos locales y artesanías los fines de semana.',a:'Parque principal',alt:0},
+{id:'mirador-cafe-buenavista-muestra',n:'Mirador Café Buenavista Muestra',c:'Café',m:'Buenavista',d:'Café y postres con vista panorámica al valle.',a:'Vía Ejemplo, km 0',wa:'+57 300 000 0014',ig:'miradorbuenavista.ejemplo',sv:['Carta digital'],menu:1,alt:1}
+];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const ic=(id,cls='i')=>`<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const ini=n=>n.replace(/\b(de|del|la|el|las|los)\b/gi,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const digits=t=>t.replace(/\D/g,'');
+const maps=e=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((e.a?e.a+', ':'')+e.m+', Quindío, Colombia');
+const NET={fb:['Facebook','fb',h=>'https://facebook.com/'+h],ig:['Instagram','ig',h=>'https://instagram.com/'+h],tg:['Telegram','tg',h=>'https://t.me/'+h],tt:['TikTok','tt',h=>'https://tiktok.com/@'+h],in:['LinkedIn','in',h=>'https://linkedin.com/company/'+h],x:['X','x',h=>'https://x.com/'+h],web:['Sitio web','web',h=>'https://'+h]};
+const MAIN=['fb','ig','tg'];
+const st={q:'',mun:'',cat:'',shown:PAGE};
+
+// Enlaces de demostración: muestran a dónde llevaría el enlace real, sin contactar a nadie.
+const demo=(label,url)=>`href="#" data-demo="${esc(label)}" data-url="${esc(url)}"`;
+
+function card(e){
+  const p=e.wa?`<a class="btn" ${demo('WhatsApp','https://wa.me/'+digits(e.wa))}>${ic('wa')}WhatsApp</a>`:e.tel?`<a class="btn" ${demo('Llamar','tel:'+digits(e.tel[0]))}>${ic('tel')}Llamar</a>`:'';
+  const g=e.a?`<a class="btn o" href="${esc(maps(e))}" target="_blank" rel="noopener">${ic('go')}Cómo llegar</a>`:'';
+  const soc=MAIN.filter(k=>e[k]);
+  return `<article class="card" id="c-${esc(e.id)}">
+  <span class="tag-ej">Ejemplo</span>
+  <div class="bd">
+    <div class="hd"><div class="mono${e.alt?' alt':''}" aria-hidden="true">${esc(ini(e.n))}</div>
+      <div><h3><a href="#ficha-${esc(e.id)}">${esc(e.n)}</a></h3><span class="cat">${esc(e.c)} · ${esc(e.m)}</span></div></div>
+    ${e.d?`<p class="desc">${esc(e.d)}</p>`:''}
+    ${e.a||e.wa||e.tel?`<div class="rows">${e.a?`<span>${ic('pin')}${esc(e.a)}</span>`:''}${e.wa?`<span>${ic('wa')}${esc(e.wa)}</span>`:e.tel?`<span>${ic('tel')}${esc(e.tel[0])}</span>`:''}</div>`:''}
+    ${e.sv?`<div class="chips">${e.sv.slice(0,3).map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
+    ${soc.length?`<div class="soc"><span>Redes</span>${soc.map(k=>`<a class="ib" ${demo(NET[k][0],NET[k][2](e[k]))} aria-label="${NET[k][0]} de ${esc(e.n)}">${ic(NET[k][1])}</a>`).join('')}</div>`:''}
+    ${p||g?`<div class="acts">${p}${g}</div>`:''}
+  </div>
+  <a class="foot" href="#ficha-${esc(e.id)}" aria-label="Ver ficha completa de ${esc(e.n)}">Ver ficha completa <span aria-hidden="true">→</span></a>
+</article>`;
+}
+
+function filtered(){
+  const q=norm(st.q.trim());
+  return D.filter(e=>(!q||norm(e.n).includes(q))&&(!st.mun||e.m===st.mun)&&(!st.cat||e.c===st.cat));
+}
+
+function renderDir(focusFrom){
+  const r=filtered(),vis=r.slice(0,st.shown);
+  const grid=$('#grid');
+  if(!r.length){
+    grid.innerHTML=`<div class="empty">${ic('search')}<h2>No encontramos establecimientos</h2><p>No hay resultados${st.q?` para «${esc(st.q)}»`:''}${st.mun?` en ${esc(st.mun)}`:''}${st.cat?` en la categoría ${esc(st.cat)}`:''}. Prueba con otro nombre o quita algún filtro.</p><button class="btn" type="button" id="reset2">Ver todos los establecimientos</button></div>`;
+    $('#reset2').addEventListener('click',reset);
+  } else grid.innerHTML=vis.map(card).join('');
+  $('#count').innerHTML=r.length?`<b>${r.length}</b> ${r.length===1?'establecimiento':'establecimientos'}${st.mun?' en '+esc(st.mun):''}`:'Sin resultados';
+  const more=$('#more');
+  if(r.length>vis.length){
+    more.innerHTML=`<div class="bar" aria-hidden="true"><i style="width:${Math.round(vis.length/r.length*100)}%"></i></div><span>Mostrando ${vis.length} de ${r.length}</span><button class="btn o" type="button" id="loadmore">Cargar más establecimientos</button>`;
+    $('#loadmore').addEventListener('click',()=>{const from=st.shown;st.shown+=PAGE;renderDir(from)});
+  } else more.innerHTML=r.length>PAGE?`<span>Mostrando los ${r.length} resultados</span>`:'';
+  if(focusFrom!=null){const a=grid.querySelectorAll('.card h3 a')[focusFrom];a&&a.focus()}
+}
+
+function reset(){st.q='';st.mun='';st.cat='';st.shown=PAGE;$('#q').value='';$('#mun').value='';$('#cat').value='';renderDir();$('#q').focus()}
+
+function ficha(e){
+  const todayIdx=(new Date().getDay()+6)%7;
+  const phones=[...(e.tel||[]).map(t=>({l:'Teléfono',v:t,i:'tel',u:'tel:'+digits(t)}))];
+  if(e.wa)phones.unshift({l:'WhatsApp',v:e.wa,i:'wa',u:'https://wa.me/'+digits(e.wa)});
+  if(e.mail)phones.push({l:'Correo electrónico',v:e.mail,i:'mail',u:'mailto:'+e.mail});
+  const nets=Object.keys(NET).filter(k=>e[k]);
+  if(e.wa)nets.unshift('wa');
+  const svc=[e.menu&&['book','Menú o carta digital','Ver carta'],e.cat&&['bag','Catálogo','Ver productos'],e.res&&['cal','Reservas','Reservar']].filter(Boolean);
+  const extra=(e.sv||[]).filter(s=>!/carta|catálogo|reservas/i.test(s));
+  const li=(i,small,big,attrs)=>attrs?`<a class="li" ${attrs}>${ic(i)}<span><small>${esc(small)}</small><b>${esc(big)}</b></span></a>`:`<div class="li">${ic(i)}<span><small>${esc(small)}</small><b>${esc(big)}</b></span></div>`;
+  const url='https://guiaviajero.com/directorio/'+e.id+'/';
+  const p=e.wa?`<a class="btn" ${demo('WhatsApp','https://wa.me/'+digits(e.wa))}>${ic('wa')}WhatsApp</a>`:'';
+  const t=e.tel?`<a class="btn${e.wa?' o':''}" ${demo('Llamar','tel:'+digits(e.tel[0]))}>${ic('tel')}Llamar</a>`:'';
+  const g=e.a?`<a class="btn o" href="${esc(maps(e))}" target="_blank" rel="noopener">${ic('go')}Cómo llegar</a>`:'';
+  const secs=[];
+  if(phones.length)secs.push(`<section class="sec"><h2>Contacto</h2><div class="list">${phones.map(x=>li(x.i,x.l,x.v,demo(x.l,x.u))).join('')}</div></section>`);
+  if(svc.length||extra.length)secs.push(`<section class="sec"><h2>Servicios</h2>${svc.length?`<div class="list">${svc.map(s=>li(s[0],s[1],s[2],demo(s[1],url+'#'+s[0]))).join('')}</div>`:''}${extra.length?`<p class="note" style="margin-top:14px"><strong>Servicios adicionales:</strong></p><div class="chips" style="margin-top:8px">${extra.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}</section>`);
+  if(e.a)secs.push(`<section class="sec"><h2>Ubicación</h2><div class="list">${li('pin','Dirección',e.a+', '+e.m)}${`<a class="li" href="${esc(maps(e))}" target="_blank" rel="noopener">${ic('go')}<span><small>Google Maps</small><b>Abrir indicaciones</b></span></a>`}</div>${e.dir?`<p class="note" style="margin-top:14px"><strong>Cómo llegar:</strong> ${esc(e.dir)}</p>`:''}</section>`);
+  const info=[];
+  if(e.h)info.push(`<h3 style="font-size:20px;margin:0 0 6px">Horarios</h3><table class="hours"><caption class="sr">Horario por día</caption><tbody>${e.h.map((h,i)=>`<tr${i===todayIdx?' class="today"':''}><td>${DAYS[i]}${i===todayIdx?' (hoy)':''}</td><td>${esc(h)}</td></tr>`).join('')}</tbody></table>`);
+  if(e.pay)info.push(`<h3 style="font-size:20px;margin:20px 0 8px">Medios de pago</h3><div class="chips">${e.pay.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`);
+  if(e.rec)info.push(`<h3 style="font-size:20px;margin:20px 0 6px">Recomendaciones</h3><p class="note">${esc(e.rec)}</p>`);
+  if(info.length)secs.push(`<section class="sec"><h2>Información complementaria</h2>${info.join('')}</section>`);
+  const presence=nets.length?`<div class="panel"><h2>Presencia digital</h2><div class="list" style="grid-template-columns:1fr">${nets.map(k=>k==='wa'?li('wa','WhatsApp',e.wa,demo('WhatsApp','https://wa.me/'+digits(e.wa))):li(NET[k][1],NET[k][0],k==='web'?e[k]:'@'+e[k],demo(NET[k][0],NET[k][2](e[k])))).join('')}</div></div>`:'';
+  const share=`<div class="panel"><h2>Compartir esta ficha</h2>
+    <div class="share">
+      <a class="btn o" ${demo('Compartir por WhatsApp','https://wa.me/?text='+encodeURIComponent(e.n+' '+url))}>${ic('wa')}WhatsApp</a>
+      <a class="btn o" ${demo('Compartir en Facebook','https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url))}>${ic('fb')}Facebook</a>
+      <a class="btn o" ${demo('Compartir en X','https://x.com/intent/post?url='+encodeURIComponent(url))}>${ic('x')}X</a>
+      <a class="btn o" ${demo('Compartir en Telegram','https://t.me/share/url?url='+encodeURIComponent(url))}>${ic('tg')}Telegram</a>
+      <a class="btn o" ${demo('Compartir en LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url))}>${ic('in')}LinkedIn</a>
+      <button class="btn o" type="button" id="native">${ic('share')}Más</button>
+    </div>
+    <div class="copy"><label class="sr" for="link">Enlace de la ficha</label><input id="link" readonly value="${esc(url)}"><button class="btn sm" type="button" id="copy">${ic('copy')}Copiar</button></div>
+    <div class="og" aria-label="Vista previa al compartir">
+      <div class="img"><div class="r"><div class="mono" aria-hidden="true">${esc(ini(e.n))}</div><div><b>${esc(e.n)}</b><small>${esc(e.c)} · ${esc(e.m)}</small></div></div><span class="gv"><svg aria-hidden="true"><use href="#i-mark"/></svg>Guía Viajero</span></div>
+      <div class="txt">guiaviajero.com<b>${esc(e.n)} · ${esc(e.m)}</b>${esc(e.d||('Contacto, ubicación y servicios de '+e.n+' en '+e.m+', Quindío.'))}</div>
+    </div>
+    <p class="note" style="font-size:13px;color:var(--muted);margin-top:10px">Vista previa de cómo se verá el enlace en Facebook, WhatsApp y anuncios de Meta (imagen 1200×630 generada por el plugin).</p>
+  </div>`;
+  return `<div class="fband"><div class="wrap">
+    <a class="back" href="#directorio">${ic('left')}Volver al directorio</a>
+    <article class="bizcard">
+      <span class="tag-ej">Ficha de ejemplo</span>
+      <div class="mono${e.alt?' alt':''}" aria-hidden="true">${esc(ini(e.n))}</div>
+      <div>
+        <h1 id="f-h" tabindex="-1">${esc(e.n)}</h1>
+        <span class="cat">${esc(e.c)} · ${esc(e.m)}</span>
+        ${e.d?`<p class="d">${esc(e.d)}</p>`:''}
+        <div class="acts">${p}${t}${g}<a class="btn o" href="#compartir">${ic('share')}Compartir</a></div>
+      </div>
+    </article>
+  </div></div>
+  <div class="fbody"><div class="wrap cols">
+    <div>${secs.join('')||'<p class="note">Este establecimiento aún no tiene más información pública.</p>'}</div>
+    <aside class="aside" id="compartir" aria-label="Redes y compartir">${presence}${share}</aside>
+  </div></div>`;
+}
+
+function show(){
+  const h=location.hash.slice(1);
+  const e=h.startsWith('ficha-')&&D.find(x=>x.id===h.slice(6));
+  const dir=$('#v-dir'),f=$('#v-ficha'),mb=$('#mbar');
+  if(e){
+    f.innerHTML=ficha(e);f.hidden=false;dir.hidden=true;
+    const p=e.wa?`<a class="btn" ${demo('WhatsApp','https://wa.me/'+digits(e.wa))}>${ic('wa')}WhatsApp</a>`:e.tel?`<a class="btn" ${demo('Llamar','tel:'+digits(e.tel[0]))}>${ic('tel')}Llamar</a>`:'';
+    const g=e.a?`<a class="btn o" href="${esc(maps(e))}" target="_blank" rel="noopener">${ic('go')}Cómo llegar</a>`:'';
+    mb.innerHTML=p+g;mb.hidden=!(p||g);document.body.classList.toggle('has-mbar',!!(p||g));
+    $('#copy').addEventListener('click',copy);
+    $('#native').addEventListener('click',async()=>{try{if(!navigator.share)throw 0;await navigator.share({title:e.n,url:$('#link').value})}catch(_){toast('Este navegador no abre el menú de compartir aquí; en el teléfono mostrará las apps instaladas.')}});
+    document.title=e.n+' · Guía Viajero (prototipo)';
+    window.scrollTo(0,0);$('#f-h').focus({preventScroll:true});
+  } else {
+    f.hidden=true;f.innerHTML='';dir.hidden=false;mb.hidden=true;document.body.classList.remove('has-mbar');
+    document.title='Directorio Guía Viajero: prototipo';
+    renderDir();
+    const last=sessionStorage&&(()=>{try{return sessionStorage.getItem('gv-last')}catch(_){return null}})();
+    const c=last&&document.getElementById('c-'+last);
+    if(c){c.scrollIntoView({block:'center'});c.querySelector('h3 a').focus({preventScroll:true})}
+  }
+  if(e){try{sessionStorage.setItem('gv-last',e.id)}catch(_){}}
+}
+
+async function copy(){
+  const v=$('#link').value;
+  try{await navigator.clipboard.writeText(v);toast('Enlace copiado')}catch(_){$('#link').select();toast('Selecciona el enlace y cópialo con Ctrl+C')}
+}
+
+let tt;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+
+$('#mun').innerHTML='<option value="">Todos los municipios</option>'+MUNS.map(m=>`<option>${esc(m)}</option>`).join('');
+$('#cat').innerHTML='<option value="">Todas las categorías</option>'+CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+$('#q').addEventListener('input',e=>{st.q=e.target.value;st.shown=PAGE;renderDir()});
+$('#mun').addEventListener('change',e=>{st.mun=e.target.value;st.shown=PAGE;renderDir()});
+$('#cat').addEventListener('change',e=>{st.cat=e.target.value;st.shown=PAGE;renderDir()});
+$('#filters').addEventListener('submit',e=>e.preventDefault());
+$('#filters').addEventListener('reset',e=>{e.preventDefault();reset()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-demo]');if(!a)return;e.preventDefault();toast(`${a.dataset.demo}: en el sitio real abriría ${a.dataset.url}`)});
+addEventListener('hashchange',show);
+addEventListener('claude:export',ev=>ev.detail.setRows('#grid',filtered().map(e=>({Nombre:e.n,Categoría:e.c,Municipio:e.m,Dirección:e.a||'',WhatsApp:e.wa||'',Teléfono:(e.tel||[]).join(', ')}))));
+show();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q,#mun,#cat').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
