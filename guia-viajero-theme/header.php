@@ -57,6 +57,9 @@
 				<ul class="nav-links">
 					<li><a href="<?php echo esc_url( home_url( '/' ) . '#destinos' ); ?>"><?php esc_html_e( 'Destinos', 'guia-viajero' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/' ) . '#experiencias' ); ?>"><?php esc_html_e( 'Experiencias', 'guia-viajero' ); ?></a></li>
+					<?php if ( post_type_exists( 'establecimiento' ) ) : ?>
+						<li><a href="<?php echo esc_url( get_post_type_archive_link( 'establecimiento' ) ); ?>"<?php echo is_post_type_archive( 'establecimiento' ) || is_singular( 'establecimiento' ) || is_tax( 'categoria_establecimiento' ) ? ' aria-current="page"' : ''; ?>><?php esc_html_e( 'Directorio', 'guia-viajero' ); ?></a></li>
+					<?php endif; ?>
 					<li><a href="<?php echo esc_url( home_url( '/' ) . '#sobre-la-guia' ); ?>"><?php esc_html_e( 'La guía', 'guia-viajero' ); ?></a></li>
 				</ul>
 			<?php endif; ?>
