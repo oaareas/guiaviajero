@@ -25,7 +25,7 @@ $gv_logo_src = $gv_logo_id ? wp_get_attachment_image_url( $gv_logo_id, 'thumbnai
 			<img src="<?php echo esc_url( $gv_logo_src ); ?>" width="44" height="44" alt="">
 			<span class="gv-brand-text">
 				<span class="gv-brand-name"><?php echo esc_html( guia_viajero_brand_name() ); ?></span>
-				<span class="gv-brand-tag"><?php esc_html_e( 'La brújula del Quindío', 'guia-viajero' ); ?></span>
+				<span class="gv-brand-tag"><?php esc_html_e( 'Tu brújula de viaje', 'guia-viajero' ); ?></span>
 			</span>
 		</a>
 

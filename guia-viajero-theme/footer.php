@@ -7,7 +7,7 @@
  */
 
 $gv_cats    = array_slice( guia_viajero_terms( 'categoria_establecimiento', true ), 0, 5 );
-$gv_about   = (string) guia_viajero_setting( 'about', __( 'El directorio digital para descubrir y conectar con los lugares del Quindío.', 'guia-viajero' ) );
+$gv_about   = (string) guia_viajero_setting( 'about', __( 'El directorio digital para descubrir y conectar con los mejores lugares de Colombia.', 'guia-viajero' ) );
 $gv_email   = (string) guia_viajero_setting( 'contact_email' );
 $gv_phone   = (string) guia_viajero_setting( 'contact_phone' );
 $gv_wa      = (string) guia_viajero_setting( 'contact_whatsapp' );
@@ -73,7 +73,7 @@ $gv_nets    = guia_viajero_brand_networks();
 		</div>
 	</div>
 	<div class="gv-container gv-footer-bottom">
-		<span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( guia_viajero_brand_name() ); ?> · <?php esc_html_e( 'Quindío, Colombia', 'guia-viajero' ); ?></span>
+		<span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( guia_viajero_brand_name() ); ?> · <?php esc_html_e( 'Colombia', 'guia-viajero' ); ?></span>
 		<?php if ( has_nav_menu( 'legal' ) ) : ?>
 			<nav aria-label="<?php esc_attr_e( 'Legal', 'guia-viajero' ); ?>"><?php wp_nav_menu( array( 'theme_location' => 'legal', 'container' => false, 'depth' => 1, 'menu_class' => 'gv-legal' ) ); ?></nav>
 		<?php elseif ( get_privacy_policy_url() ) : ?>
