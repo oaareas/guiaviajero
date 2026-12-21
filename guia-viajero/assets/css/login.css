@@ -47,9 +47,9 @@ body.gv-auth :focus-visible {
 	grid-row: 1;
 	display: flex;
 	flex-direction: column;
-	gap: 40px;
+	gap: 28px;
 	min-height: 100vh;
-	padding: 44px clamp(32px, 5vw, 72px);
+	padding: 36px clamp(28px, 4.5vw, 64px);
 	overflow: hidden;
 	background:
 		radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, .10), transparent 60%),
@@ -173,9 +173,9 @@ body.gv-auth #login {
 	flex-direction: column;
 	justify-content: center;
 	width: 100%;
-	max-width: 456px;
+	max-width: 440px;
 	margin: 0 auto;
-	padding: 48px 24px;
+	padding: 32px 24px;
 }
 
 /* Orden visual: logo, encabezado, avisos, botones sociales, formulario, enlaces. */
@@ -203,13 +203,13 @@ body.gv-auth #login h1 a {
 	box-shadow: 0 6px 18px rgba(20, 33, 61, .12);
 }
 
-.gv-auth-head { margin-bottom: 24px; }
+.gv-auth-head { margin-bottom: 18px; }
 .gv-auth-title {
 	margin: 0 0 6px;
 	color: var(--gv-ink);
 	font-family: var(--gv-font);
 	font-weight: 900;
-	font-size: 30px;
+	font-size: 28px;
 	line-height: 1.15;
 	letter-spacing: -.015em;
 }
@@ -243,14 +243,14 @@ body.gv-auth #login_error a,
 body.gv-auth .message a { color: var(--gv-blue); font-weight: 700; }
 
 /* Botones sociales */
-.gv-social { display: grid; gap: 12px; margin-bottom: 4px; }
+.gv-social { display: grid; gap: 10px; margin-bottom: 0; }
 .gv-social-btn {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	gap: 12px;
-	min-height: 50px;
-	padding: 12px 20px;
+	min-height: 46px;
+	padding: 10px 20px;
 	border: 1.5px solid var(--gv-field);
 	border-radius: 999px;
 	background: #fff;
@@ -271,7 +271,7 @@ body.gv-auth .message a { color: var(--gv-blue); font-weight: 700; }
 	display: flex;
 	align-items: center;
 	gap: 14px;
-	margin: 18px 0 14px;
+	margin: 14px 0 10px;
 	color: var(--gv-slate);
 	font-size: 14px;
 	font-weight: 700;
@@ -289,10 +289,10 @@ body.gv-auth form {
 	overflow: visible;
 }
 body.gv-auth #login form > p,
-body.gv-auth #login form > div { margin: 0 0 18px; }
+body.gv-auth #login form > div { margin: 0 0 14px; }
 body.gv-auth label {
 	display: block;
-	margin-bottom: 6px;
+	margin-bottom: 4px;
 	color: var(--gv-ink);
 	font-weight: 700;
 	font-size: 15px;
@@ -303,9 +303,9 @@ body.gv-auth input[type="email"],
 body.gv-auth input[type="password"],
 body.gv-auth .input {
 	width: 100%;
-	min-height: 50px;
+	min-height: 46px;
 	margin: 0;
-	padding: 10px 16px;
+	padding: 8px 14px;
 	border: 1.5px solid var(--gv-field);
 	border-radius: 14px;
 	background: #fff;
@@ -334,10 +334,10 @@ body.gv-auth .wp-pwd input[type="text"] { padding-right: 92px; }
 body.gv-auth .wp-hide-pw,
 body.gv-auth .gv-pass-toggle {
 	position: absolute;
-	top: 5px;
-	right: 5px;
-	min-width: 40px;
-	height: 40px;
+	top: 4px;
+	right: 4px;
+	min-width: 38px;
+	height: 38px;
 	padding: 0 12px;
 	border: 0;
 	border-radius: 10px;
@@ -356,7 +356,7 @@ body.gv-auth .wp-hide-pw .dashicons { width: 20px; height: 20px; font-size: 20px
 
 /* Recordarme y consentimiento */
 body.gv-auth #login .forgetmenot,
-body.gv-auth #login .gv-consent { float: none; margin: 0 0 22px; }
+body.gv-auth #login .gv-consent { float: none; margin: 0 0 16px; }
 body.gv-auth #login .forgetmenot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 body.gv-auth #login .forgetmenot label { display: inline; margin: 0; font-weight: 600; }
 body.gv-auth .forgetmenot label,
@@ -399,10 +399,10 @@ body.gv-auth #wp-submit {
 	align-items: center;
 	justify-content: center;
 	width: 100%;
-	min-height: 52px;
+	min-height: 48px;
 	height: auto;
 	margin: 0;
-	padding: 12px 24px;
+	padding: 10px 24px;
 	border: 0;
 	border-radius: 999px;
 	background: var(--gv-yellow);
@@ -426,7 +426,7 @@ body.gv-auth .button-primary[aria-busy="true"] { opacity: .75; cursor: progress;
 body.gv-auth #nav,
 body.gv-auth #backtoblog,
 body.gv-auth .gv-auth-switch {
-	margin: 20px 0 0;
+	margin: 14px 0 0;
 	padding: 0;
 	text-align: center;
 	color: var(--gv-slate);
@@ -444,17 +444,17 @@ body.gv-auth #nav a:hover,
 body.gv-auth #backtoblog a:hover,
 body.gv-auth .gv-auth-switch a:hover { color: var(--gv-night); }
 body.gv-auth .gv-auth-switch {
-	margin-top: 24px;
-	padding-top: 20px;
+	margin-top: 16px;
+	padding-top: 14px;
 	border-top: 1px solid var(--gv-line);
 	color: var(--gv-ink);
 	font-weight: 600;
 }
-body.gv-auth #backtoblog { margin-top: 12px; font-size: 14px; }
+body.gv-auth #backtoblog { margin-top: 8px; font-size: 14px; }
 body.gv-auth .privacy-policy-page-link { margin: 16px 0 0; text-align: center; font-size: 14px; }
 
 /* Verificación antibots (reCAPTCHA o Turnstile) */
-body.gv-auth #login form > .gv-captcha { margin: 4px 0 20px; min-height: 65px; }
+body.gv-auth #login form > .gv-captcha { margin: 2px 0 14px; min-height: 65px; }
 .gv-captcha .g-recaptcha,
 .gv-captcha .cf-turnstile { max-width: 100%; }
 @media (max-width: 360px) {
@@ -473,8 +473,8 @@ body.gv-auth .language-switcher { display: none; }
 	.gv-auth-aside {
 		grid-row: 1;
 		min-height: 0;
-		gap: 18px;
-		padding: 20px 20px 24px;
+		gap: 12px;
+		padding: 16px 20px 18px;
 	}
 	.gv-auth-aside::before { right: -90px; bottom: auto; top: -120px; width: 220px; height: 220px; }
 	.gv-auth-aside::after { display: none; }
@@ -485,7 +485,7 @@ body.gv-auth .language-switcher { display: none; }
 	.gv-auth-pitch h2 { margin: 0; font-size: 20px; max-width: 22rem; }
 	.gv-auth-pitch ul,
 	.gv-auth-stats { display: none; }
-	body.gv-auth #login { grid-column: 1; grid-row: 2; justify-content: flex-start; padding: 28px 20px 40px; }
+	body.gv-auth #login { grid-column: 1; grid-row: 2; justify-content: flex-start; padding: 20px 20px 28px; }
 	.gv-auth-title { font-size: 26px; }
 }
 
