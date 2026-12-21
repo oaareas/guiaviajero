@@ -27,7 +27,7 @@ final class Migrator {
 	public function register(): void {
 		add_action( 'init', array( self::class, 'maybe_upgrade' ), 1 );
 		add_action( 'init', array( self::class, 'maybe_flush' ), 99 );
-		// Al desactivar otro plugin que registra URLs (p. ej. Destinos), se regeneran las reglas en la
+		// Al desactivar otro plugin que registra URLs se regeneran las reglas en la
 		// siguiente carga; si no, sus rutas antiguas mostrarían la portada en lugar de redirigir.
 		add_action( 'deactivated_plugin', array( self::class, 'schedule_flush' ) );
 		add_action( 'activated_plugin', array( self::class, 'schedule_flush' ) );

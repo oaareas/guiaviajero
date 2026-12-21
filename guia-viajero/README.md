@@ -40,7 +40,6 @@ wp guia-viajero snapshot ~/huella-antes.json      # antes de cualquier cambio
 wp guia-viajero verify ~/huella-antes.json        # después: confirma que nada se perdió
 wp guia-viajero import archivo.json --lote=x --modo=stage|publish|rollback [--dry-run]
 wp guia-viajero asignar-tipos --dry-run           # tipo de servicio desde la descripción
-wp guia-viajero migrar-destinos --dry-run         # destinos → fichas, con 301 (reversible: --rollback)
 ```
 
 ## Opciones

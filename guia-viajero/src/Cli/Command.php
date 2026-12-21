@@ -7,7 +7,6 @@
  *   wp guia-viajero verify <archivo.json>           Compara con la huella: nada perdido ni alterado.
  *   wp guia-viajero import <archivo.json> [--lote=] [--modo=stage|publish|rollback]
  *   wp guia-viajero asignar-tipos [--min=3] [--dry-run]
- *   wp guia-viajero migrar-destinos [--dry-run] [--rollback]
  *
  * Toda operación que cambia datos admite --dry-run y es reversible (papelera, no borrado).
  *
@@ -22,14 +21,11 @@ use GuiaViajero\Content\Featured;
 use GuiaViajero\Content\PostTypes;
 use GuiaViajero\Fields\Registry;
 use GuiaViajero\Search\Query;
-use GuiaViajero\Seo\Redirects;
 use WP_CLI;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Command {
-
-	private const DESTINOS_BATCH = 'destinos-migracion';
 
 	/**
 	 * Resumen del directorio.
@@ -45,9 +41,6 @@ final class Command {
 			$rows = array_map( static fn( $t ) => array( 'nombre' => $t['name'], 'slug' => $t['slug'], 'padre' => $t['parent'], 'fichas' => $t['count'] ), Query::facet( $tax ) );
 			WP_CLI::log( "\n" . $tax );
 			WP_CLI\Utils\format_items( 'table', $rows, array( 'nombre', 'slug', 'padre', 'fichas' ) );
-		}
-		if ( post_type_exists( 'destino' ) ) {
-			WP_CLI::log( sprintf( "\nDestinos (plugin anterior): %d publicados", wp_count_posts( 'destino' )->publish ?? 0 ) );
 		}
 	}
 
@@ -323,147 +316,6 @@ final class Command {
 		WP_CLI\Utils\format_items( 'table', $report, array( 'categoria', 'tipo', 'fichas', 'accion' ) );
 		Query::flush();
 		WP_CLI::success( $dry ? '[simulación] Nada cambió.' : sprintf( 'Tipo asignado a %d fichas (se conservan sus categorías).', $n ) );
-	}
-
-	/**
-	 * Convierte los destinos del plugin anterior en fichas de «Experiencias y tours», con redirección 301.
-	 * Los destinos originales no se tocan: el plugin anterior puede seguir activo hasta la validación.
-	 *
-	 * ## OPTIONS
-	 *
-	 * [--dry-run]
-	 * : Muestra qué se crearía.
-	 *
-	 * [--rollback]
-	 * : Manda a la papelera las fichas creadas por esta migración y quita sus redirecciones.
-	 *
-	 * @subcommand migrar-destinos
-	 *
-	 * @param array<int, string>    $args  Argumentos.
-	 * @param array<string, string> $assoc Opciones.
-	 */
-	public function migrate_destinos( array $args, array $assoc ): void {
-		$dry = isset( $assoc['dry-run'] );
-
-		if ( isset( $assoc['rollback'] ) ) {
-			$n = 0;
-			foreach ( self::batch_ids( self::DESTINOS_BATCH ) as $id ) {
-				$from = (string) get_post_meta( $id, '_gvd_import_key', true );
-				if ( ! $dry ) {
-					wp_trash_post( $id );
-					Redirects::remove( '/destinos/' . substr( $from, strlen( self::DESTINOS_BATCH ) + 1 ) );
-				}
-				++$n;
-			}
-			$dry || Redirects::remove( '/destinos' );
-			WP_CLI::success( sprintf( '%sFichas de destinos a la papelera: %d', $dry ? '[simulación] ' : '', $n ) );
-			return;
-		}
-
-		global $wpdb;
-		// Se lee directo de la base: funciona aunque el plugin de destinos ya esté desactivado.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$posts = $wpdb->get_results( "SELECT * FROM {$wpdb->posts} WHERE post_type = 'destino' AND post_status IN ('publish','draft','pending','private') ORDER BY ID" );
-		if ( ! $posts ) {
-			WP_CLI::success( 'No hay destinos que migrar.' );
-			return;
-		}
-		$parent = get_term_by( 'slug', 'experiencias-y-tours', PostTypes::CATEGORY );
-		$parent = $parent ? (int) $parent->term_id : self::term( 'Experiencias y tours', PostTypes::CATEGORY );
-		$map    = array(
-			'_gv_direccion' => 'direccion',
-			'_gv_mapa'      => 'mapa_url',
-			'_gv_web'       => 'web',
-			'_gv_telefono'  => 'telefonos',
-			'_gv_horario'   => 'horario_nota',
-		);
-		$fields = Registry::fields();
-		$report = array();
-
-		foreach ( $posts as $p ) {
-			$key    = self::DESTINOS_BATCH . '-' . $p->post_name;
-			$exists = get_posts( array( 'post_type' => PostTypes::POST_TYPE, 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_gvd_import_key', 'meta_value' => $key ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
-			// Términos leídos directo (la taxonomía tipo_destino puede no estar registrada).
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$terms = $wpdb->get_results( $wpdb->prepare( "SELECT t.name, t.slug, tt.taxonomy FROM {$wpdb->terms} t INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = t.term_id INNER JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = tt.term_taxonomy_id WHERE tr.object_id = %d", $p->ID ) );
-			$towns = array();
-			$types = array();
-			foreach ( (array) $terms as $t ) {
-				if ( PostTypes::TOWN === $t->taxonomy ) {
-					$towns[] = $t->slug;
-				} elseif ( 'tipo_destino' === $t->taxonomy ) {
-					$types[] = $t->name;
-				}
-			}
-			$report[] = array(
-				'destino'   => $p->post_title,
-				'municipio' => implode( ', ', $towns ),
-				'tipo'      => implode( ', ', $types ),
-				'accion'    => $exists ? 'ya migrado' : 'crear',
-			);
-			if ( $exists || $dry ) {
-				continue;
-			}
-
-			$id = wp_insert_post(
-				array(
-					'post_type'    => PostTypes::POST_TYPE,
-					'post_status'  => $p->post_status,
-					'post_title'   => $p->post_title,
-					'post_name'    => $p->post_name,
-					'post_content' => $p->post_content,
-					'post_excerpt' => $p->post_excerpt,
-					'post_author'  => $p->post_author,
-					'post_date'    => $p->post_date,
-				),
-				true
-			);
-			if ( is_wp_error( $id ) ) {
-				WP_CLI::warning( $p->post_title . ': ' . $id->get_error_message() );
-				continue;
-			}
-			$cats = array( $parent );
-			foreach ( $types as $type ) {
-				$cats[] = self::term( $type, PostTypes::CATEGORY, $parent );
-			}
-			wp_set_object_terms( $id, array_values( array_filter( $cats ) ), PostTypes::CATEGORY );
-			if ( $towns ) {
-				wp_set_object_terms( $id, $towns, PostTypes::TOWN );
-			}
-			foreach ( $map as $old => $new ) {
-				$v = get_post_meta( (int) $p->ID, $old, true );
-				if ( '' !== $v && isset( $fields[ $new ] ) ) {
-					update_post_meta( $id, Registry::meta_key( $new ), Registry::sanitize( $v, $fields[ $new ] ) );
-				}
-			}
-			$extra = array_filter(
-				array(
-					get_post_meta( (int) $p->ID, '_gv_precio', true ) ? 'Precio: ' . get_post_meta( (int) $p->ID, '_gv_precio', true ) : '',
-					get_post_meta( (int) $p->ID, '_gv_duracion', true ) ? 'Duración: ' . get_post_meta( (int) $p->ID, '_gv_duracion', true ) : '',
-				)
-			);
-			if ( $extra ) {
-				update_post_meta( $id, Registry::meta_key( 'otros_datos' ), sanitize_textarea_field( implode( "\n", $extra ) ) );
-			}
-			$thumb = (int) get_post_meta( (int) $p->ID, '_thumbnail_id', true );
-			if ( $thumb ) {
-				set_post_thumbnail( $id, $thumb );
-			}
-			if ( get_post_meta( (int) $p->ID, '_gv_destacado', true ) ) {
-				Featured::set( $id, true );
-			}
-			update_post_meta( $id, Registry::meta_key( 'import_key' ), $key );
-			update_post_meta( $id, Registry::meta_key( 'import_batch' ), self::DESTINOS_BATCH );
-			update_post_meta( $id, Registry::meta_key( 'origen' ), 'destino:' . $p->ID );
-			// Se activa solo cuando /destinos/<slug>/ deje de existir (plugin anterior desactivado).
-			Redirects::add( '/destinos/' . $p->post_name, (string) get_permalink( $id ) );
-		}
-		if ( ! $dry ) {
-			Redirects::add( '/destinos', Query::url( array( 'cat' => 'experiencias-y-tours' ) ) );
-		}
-		WP_CLI\Utils\format_items( 'table', $report, array( 'destino', 'municipio', 'tipo', 'accion' ) );
-		Query::flush();
-		WP_CLI::success( $dry ? '[simulación] Nada cambió.' : 'Destinos migrados. Los originales siguen intactos.' );
 	}
 
 	/* ---------------------------------------------------------------- helpers */

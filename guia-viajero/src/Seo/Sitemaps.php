@@ -2,7 +2,7 @@
 /**
  * Sitemap XML nativo de WordPress (wp-sitemap.xml), ajustado al directorio.
  *
- * Incluye fichas publicadas, municipios y categorías; excluye usuarios, tipos de destino
+ * Incluye fichas publicadas, municipios y categorías; excluye usuarios
  * y términos sin fichas. Si un plugin de SEO genera su propio sitemap, este no se toca.
  *
  * @package GuiaViajero
@@ -38,7 +38,7 @@ final class Sitemaps {
 	 * @return array<string, \WP_Taxonomy>
 	 */
 	public function taxonomies( array $taxonomies ): array {
-		unset( $taxonomies['tipo_destino'], $taxonomies['post_format'] );
+		unset( $taxonomies['post_format'] );
 		return $taxonomies;
 	}
 

@@ -87,7 +87,7 @@ final class Query {
 		if ( $q->is_post_type_archive( PostTypes::POST_TYPE ) || $q->is_tax( PostTypes::CATEGORY ) ) {
 			return true;
 		}
-		// /municipio/x/ lista solo establecimientos (los destinos se redirigen o tienen su propio archivo).
+		// /municipio/x/ lista solo establecimientos.
 		return $q->is_tax( PostTypes::TOWN );
 	}
 

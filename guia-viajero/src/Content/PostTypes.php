@@ -28,7 +28,7 @@ final class PostTypes {
 	public const CATEGORIES = array( 'Alojamiento', 'Artesanías y tiendas', 'Café', 'Experiencias y tours', 'Gastronomía', 'Servicios', 'Transporte' );
 
 	public function register(): void {
-		// Prioridad 20: después de que el plugin de destinos (si sigue activo) registre «municipio».
+		// Prioridad 20: después de que otro plugin pueda haber registrado «municipio».
 		add_action( 'init', array( $this, 'register_content' ), 20 );
 		add_filter( 'use_block_editor_for_post_type', array( $this, 'classic_editor' ), 10, 2 );
 		add_filter( 'enter_title_here', array( $this, 'title_placeholder' ), 10, 2 );
@@ -141,7 +141,7 @@ final class PostTypes {
 		);
 
 		if ( taxonomy_exists( self::TOWN ) ) {
-			// Registrada por el plugin de destinos mientras siga activo: se asocia y se le dan los mismos
+			// Si otro plugin ya la registró, se asocia y se le dan los mismos
 			// permisos del directorio, para que el rol «Gestor del directorio» pueda administrarla y asignarla.
 			register_taxonomy_for_object_type( self::TOWN, self::POST_TYPE );
 			$tax = get_taxonomy( self::TOWN );

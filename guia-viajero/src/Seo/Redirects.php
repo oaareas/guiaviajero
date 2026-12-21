@@ -4,7 +4,7 @@
  *
  * 1. Mapa de redirecciones 301 (opción gv_redirects: ruta antigua => URL nueva). Solo actúa
  *    cuando la ruta antigua daría 404, así nunca tapa contenido que existe. Se usa para
- *    los destinos convertidos en fichas y para cualquier URL que cambie.
+ *    URLs antiguas o que cambien (p. ej. las de los destinos retirados).
  * 2. Parámetros del plugin anterior o atajos (/directorio/?s=…) se llevan a ?buscar= (302).
  *
  * @package GuiaViajero
@@ -45,7 +45,7 @@ final class Redirects {
 	}
 
 	/**
-	 * Agrega o reemplaza una redirección (usado por la migración de destinos).
+	 * Agrega o reemplaza una redirección.
 	 */
 	public static function add( string $from, string $to ): void {
 		$map                          = self::map();
