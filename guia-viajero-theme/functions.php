@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GV_THEME_VERSION', '3.1.1' );
+define( 'GV_THEME_VERSION', '3.1.2' );
 
 function guia_viajero_setup() {
 	load_theme_textdomain( 'guia-viajero', get_template_directory() . '/languages' );
