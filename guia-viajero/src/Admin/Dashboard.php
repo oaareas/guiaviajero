@@ -103,7 +103,8 @@ final class Dashboard {
 
 			<div class="gv-cards">
 				<a class="gv-stat" href="<?php echo esc_url( add_query_arg( 'post_status', 'publish', $list ) ); ?>"><strong><?php echo esc_html( number_format_i18n( $s['publish'] ) ); ?></strong><span><?php esc_html_e( 'Publicados', 'guia-viajero' ); ?></span></a>
-				<a class="gv-stat" href="<?php echo esc_url( add_query_arg( 'post_status', 'draft', $list ) ); ?>"><strong><?php echo esc_html( number_format_i18n( $s['draft'] + $s['pending'] ) ); ?></strong><span><?php esc_html_e( 'Por revisar (borrador)', 'guia-viajero' ); ?></span></a>
+				<a class="gv-stat" href="<?php echo esc_url( add_query_arg( 'post_status', 'draft', $list ) ); ?>"><strong><?php echo esc_html( number_format_i18n( $s['draft'] ) ); ?></strong><span><?php esc_html_e( 'Por revisar (borrador)', 'guia-viajero' ); ?></span></a>
+				<a class="gv-stat" href="<?php echo esc_url( add_query_arg( 'post_status', 'pending', $list ) ); ?>"><strong><?php echo esc_html( number_format_i18n( $s['pending'] ) ); ?></strong><span><?php esc_html_e( 'Enviados por dueños', 'guia-viajero' ); ?></span></a>
 				<a class="gv-stat" href="<?php echo esc_url( add_query_arg( 'gv_destacado', '1', $list ) ); ?>"><strong><?php echo esc_html( number_format_i18n( $s['featured'] ) ); ?></strong><span><?php esc_html_e( 'Destacados', 'guia-viajero' ); ?></span></a>
 			</div>
 

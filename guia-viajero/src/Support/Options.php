@@ -119,6 +119,10 @@ final class Options {
 	 */
 	public static function get( string $option, string $key ) {
 		$all = self::all( $option );
+		if ( self::SETTINGS === $option && 'register_url' === $key && '' === (string) ( $all[ $key ] ?? '' ) && get_option( 'users_can_register' ) ) {
+			// Sin enlace propio y con el registro abierto, el botón lleva al registro de negocios (o a «Mi negocio» con sesión).
+			return is_user_logged_in() ? \GuiaViajero\Portal\Portal::url() : wp_registration_url();
+		}
 		return $all[ $key ] ?? null;
 	}
 

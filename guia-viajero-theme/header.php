@@ -51,6 +51,11 @@ $gv_logo_src = $gv_logo_id ? wp_get_attachment_image_url( $gv_logo_id, 'thumbnai
 				}
 				?>
 			</nav>
+			<?php if ( is_user_logged_in() && class_exists( '\\GuiaViajero\\Portal\\Portal' ) ) : ?>
+				<a class="gv-header-login" href="<?php echo esc_url( \GuiaViajero\Portal\Portal::url() ); ?>"><?php esc_html_e( 'Mi negocio', 'guia-viajero' ); ?></a>
+			<?php elseif ( get_option( 'users_can_register' ) ) : ?>
+				<a class="gv-header-login" href="<?php echo esc_url( wp_login_url() ); ?>"><?php esc_html_e( 'Entrar', 'guia-viajero' ); ?></a>
+			<?php endif; ?>
 			<a class="gv-btn gv-btn-sun gv-header-cta" href="<?php echo esc_url( guia_viajero_register_url() ); ?>"><?php esc_html_e( 'Registra tu establecimiento', 'guia-viajero' ); ?></a>
 		</div>
 	</div>

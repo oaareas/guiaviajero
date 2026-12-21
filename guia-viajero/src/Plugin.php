@@ -46,6 +46,10 @@ final class Plugin {
 			'sitemaps'  => new Seo\Sitemaps(),
 			'redirects' => new Seo\Redirects(),
 			'tracking'  => new Meta\Tracking(),
+			'owners'    => new Auth\Owners(),
+			'social'    => new Auth\Social(),
+			'login'     => new Auth\LoginScreen(),
+			'portal'    => new Portal\Portal(),
 		);
 
 		if ( is_admin() ) {
@@ -53,6 +57,7 @@ final class Plugin {
 			$this->modules['dashboard'] = new Admin\Dashboard();
 			$this->modules['list']      = new Admin\ListScreen();
 			$this->modules['settings']  = new Admin\SettingsPages();
+			$this->modules['access']    = new Auth\Settings();
 		}
 
 		foreach ( $this->modules as $module ) {

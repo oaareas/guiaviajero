@@ -1,0 +1,164 @@
+/* Guía Viajero · «Mi negocio». Usa los tokens --gv-* del tema; valores de respaldo por si el tema cambia. */
+
+.gvp { background: var(--gv-soft, #f7f9fc); padding-bottom: 72px; }
+
+.gvp-hero {
+	background: linear-gradient(160deg, var(--gv-blue, #234d9c), var(--gv-night, #16336b));
+	color: #fff;
+	padding: 40px 0 88px;
+}
+.gvp-hero-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.gvp-kicker {
+	display: inline-block;
+	margin: 0 0 10px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .14);
+	font-weight: 800;
+	font-size: 13px;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+.gvp-hero h1 { margin: 0 0 8px; color: #fff; font-weight: 900; font-size: clamp(28px, 4vw, 40px); }
+.gvp-lead { margin: 0; max-width: 38rem; color: rgba(255, 255, 255, .92); font-size: 17px; }
+.gvp-account { display: flex; gap: 8px; flex-wrap: wrap; }
+.gvp-account a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 8px 16px;
+	border: 1.5px solid rgba(255, 255, 255, .5);
+	border-radius: 999px;
+	color: #fff;
+	font-weight: 800;
+	font-size: 14px;
+	text-decoration: none;
+}
+.gvp-account a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+
+.gvp-body { margin-top: -56px; }
+.gvp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.gvp-main { display: grid; gap: 24px; }
+
+.gvp-card {
+	padding: 28px;
+	border: 1px solid var(--gv-line, #e3e7ef);
+	border-radius: var(--gv-radius, 20px);
+	background: #fff;
+	box-shadow: var(--gv-shadow, 0 12px 32px rgba(20, 33, 61, .08));
+}
+.gvp-card h2 { margin: 0 0 18px; font-weight: 900; font-size: 22px; }
+.gvp-card-soft { background: #fff; position: sticky; top: 24px; }
+
+/* Avisos */
+.gvp-notice {
+	margin: 0 0 20px;
+	padding: 14px 18px;
+	border-left: 4px solid var(--gv-blue, #234d9c);
+	border-radius: 12px;
+	background: var(--gv-sky, #e8eef9);
+	color: var(--gv-ink, #14213d);
+}
+.gvp-notice-ok { border-left-color: var(--gv-green, #1e6b45); background: #e7f4ec; }
+.gvp-notice-error { border-left-color: var(--gv-signal, #b0121a); background: #fdeeee; }
+.gvp-notice-error:focus { outline: 3px solid var(--gv-yellow, #f0b714); outline-offset: 2px; }
+.gvp-notice ul { margin: 8px 0 0; padding-left: 20px; }
+.gvp-notice a { color: var(--gv-signal, #b0121a); font-weight: 700; }
+.gvp-body > .gvp-notice { box-shadow: var(--gv-shadow, 0 12px 32px rgba(20, 33, 61, .08)); }
+
+/* Mis negocios */
+.gvp-list { margin: 0; padding: 0; list-style: none; }
+.gvp-list li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 12px 16px;
+	padding: 14px 0;
+	border-top: 1px solid var(--gv-line, #e3e7ef);
+}
+.gvp-list li:first-child { border-top: 0; padding-top: 0; }
+.gvp-list strong { display: block; font-size: 16px; }
+.gvp-meta { color: var(--gv-slate, #4a5670); font-size: 14px; }
+.gvp-status { padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+.gvp-status-ok { background: #e7f4ec; color: var(--gv-green, #1e6b45); }
+.gvp-status-wait { background: #fff4d6; color: #6b4e00; }
+.gvp-status-off { background: #eef1f6; color: var(--gv-slate, #4a5670); }
+.gvp-link { font-weight: 800; font-size: 14px; }
+
+/* Formulario */
+.gvp-form fieldset { margin: 0 0 8px; padding: 20px 0 4px; border: 0; border-top: 1px solid var(--gv-line, #e3e7ef); min-width: 0; }
+.gvp-form fieldset:first-of-type { border-top: 0; padding-top: 0; }
+.gvp-form legend { padding: 0; margin-bottom: 14px; font-weight: 900; font-size: 17px; color: var(--gv-ink, #14213d); }
+.gvp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.gvp-field { margin-bottom: 16px; }
+.gvp-field label { display: block; margin-bottom: 6px; font-weight: 700; font-size: 15px; }
+.gvp-field input[type="text"],
+.gvp-field input[type="tel"],
+.gvp-field input[type="email"],
+.gvp-field input[type="url"],
+.gvp-field select,
+.gvp-field textarea {
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 14px;
+	border: 1.5px solid var(--gv-field, #c9d2e3);
+	border-radius: 14px;
+	background: #fff;
+	color: var(--gv-ink, #14213d);
+	font: inherit;
+	font-size: 16px;
+}
+.gvp-field textarea { min-height: 112px; resize: vertical; }
+.gvp-field input:focus,
+.gvp-field select:focus,
+.gvp-field textarea:focus {
+	border-color: var(--gv-blue, #234d9c);
+	outline: 0;
+	box-shadow: 0 0 0 4px rgba(35, 77, 156, .18);
+}
+.gvp .gvp-field input[aria-invalid="true"],
+.gvp .gvp-field select[aria-invalid="true"],
+.gvp .gvp-field textarea[aria-invalid="true"] { border-color: var(--gv-signal, #b0121a); }
+.gvp-help { margin: 6px 0 0; color: var(--gv-slate, #4a5670); font-size: 14px; }
+.gvp-form > fieldset > .gvp-help { margin: -6px 0 12px; }
+.gvp-error { margin: 6px 0 0; color: var(--gv-signal, #b0121a); font-weight: 700; font-size: 14px; }
+.gvp-required-note { margin: 0 0 16px; color: var(--gv-slate, #4a5670); font-size: 14px; }
+.gvp-consent label { display: flex; align-items: flex-start; gap: 10px; font-weight: 600; cursor: pointer; }
+.gvp-consent input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--gv-blue, #234d9c); }
+.gvp-actions { margin: 8px 0 0; }
+.gvp-actions .gv-btn { min-height: 52px; padding: 12px 28px; font-size: 16px; }
+.gvp-actions .gv-btn[aria-busy="true"] { opacity: .75; cursor: progress; }
+
+/* Cómo funciona */
+.gvp-steps { margin: 0; padding: 0; list-style: none; counter-reset: gvp; display: grid; gap: 18px; }
+.gvp-steps li { position: relative; padding-left: 48px; counter-increment: gvp; }
+.gvp-steps li::before {
+	content: counter(gvp);
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--gv-yellow, #f0b714);
+	color: var(--gv-ink, #14213d);
+	font-family: var(--gv-font-display, inherit);
+	font-weight: 800;
+}
+.gvp-steps strong { display: block; }
+.gvp-steps span { color: var(--gv-slate, #4a5670); font-size: 15px; }
+
+@media (max-width: 900px) {
+	.gvp-grid { grid-template-columns: 1fr; }
+	.gvp-card-soft { position: static; }
+}
+@media (max-width: 640px) {
+	.gvp-hero { padding: 28px 0 72px; }
+	.gvp-card { padding: 20px; border-radius: 16px; }
+	.gvp-row { grid-template-columns: 1fr; }
+	.gvp-list li { grid-template-columns: minmax(0, 1fr) auto; }
+	.gvp-link { grid-column: 1 / -1; }
+	.gvp-actions .gv-btn { width: 100%; }
+}

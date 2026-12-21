@@ -45,3 +45,13 @@ wp guia-viajero asignar-tipos --dry-run           # tipo de servicio desde la de
 ## Opciones
 
 `gv_settings` (Configuración), `gv_home` (Portada), `gv_meta` (Meta, sin autoload), `gv_redirects` (mapa 301), `gv_version`.
+
+## Acceso y registro de dueños de negocios (1.1.0)
+
+- **Pantalla de acceso** (`wp-login.php`): diseño de marca en dos columnas (una en móvil). Entrar, recuperar y cambiar contraseña usan los formularios de WordPress; el registro (`?action=register`) es propio: nombre, correo, contraseña y consentimiento de datos (Ley 1581). Antispam: campo trampa, tiempo mínimo firmado (HMAC), máximo 5 cuentas por IP y hora; se conservan los ganchos `register_form`, `register_post` y `registration_errors` para plugins de captcha.
+- **Rol `gv_propietario`** («Propietario de negocio»): solo `read`. No entra al escritorio (se le lleva a «Mi negocio»), sin barra de administración; puede usar su perfil para cambiar contraseña.
+- **«Mi negocio»** (`/mi-negocio/`, noindex, sin caché): estado de sus solicitudes y formulario para enviar un negocio. Se guarda como establecimiento **pendiente** con el dueño como autor (`_gvd_origen = propietario`, `_gv_submitted_by_owner`, `_gv_claim_url` si dice que ya aparece). Aviso por correo al gestor y al dueño cuando se publica. Límite de pendientes por cuenta configurable.
+- **Google** (OpenID Connect): `wp-login.php?action=gv_google` inicia y recibe la respuesta. PKCE S256, `nonce`, `state` de un solo uso en transitorio (10 min) atado al navegador con cookie HttpOnly SameSite=Lax; se valida `iss`, `aud`, `exp`, `nonce` del id_token obtenido por canal servidor-a-servidor. Cuentas existentes se enlazan por `sub` (`_gv_google_sub`) o por correo verificado, **salvo cuentas con permisos de edición**, que deben conectarlo desde su perfil.
+- **Facebook**: implementado (Graph API `v26.0`, `appsecret_proof`) pero apagado hasta tener App ID y clave. Su correo no se considera verificado: nunca abre una cuenta existente por coincidir el correo.
+- **Ajustes**: Guía Viajero → Acceso y registro (opción `gv_auth`, sin autocarga; secretos de solo escritura). La casilla «Registro público» es el ajuste de WordPress `users_can_register`.
+- Si «Enlace para registrar establecimientos» está vacío y el registro está abierto, los botones «Registra tu establecimiento» del tema llevan al registro (o a «Mi negocio» con sesión).
