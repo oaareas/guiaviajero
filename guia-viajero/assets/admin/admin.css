@@ -1,0 +1,45 @@
+/* Guía Viajero · escritorio. Colores de marca: azul #234D9C, tinta #14213D, amarillo #F0B714. */
+.gv-wrap .gv-lead { font-size: 14px; color: #4a5670; max-width: 760px; }
+.gv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+.gv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.gv-stat { display: block; padding: 16px 18px; background: #fff; border: 1px solid #e3e7ef; border-radius: 8px; text-decoration: none; color: #14213d; }
+.gv-stat:hover, .gv-stat:focus { border-color: #234d9c; }
+.gv-stat strong { display: block; font-size: 28px; line-height: 1.1; color: #234d9c; }
+.gv-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.gv-box { background: #fff; border: 1px solid #e3e7ef; border-radius: 8px; padding: 4px 18px 14px; }
+.gv-bars { width: 100%; border-collapse: collapse; }
+.gv-bars th { text-align: left; font-weight: 600; padding: 6px 8px 6px 0; width: 30%; }
+.gv-bars td { padding: 6px 0; }
+.gv-bars .num, .gv-box .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gv-bar, .gv-meter { display: block; height: 8px; background: #e8eef9; border-radius: 99px; overflow: hidden; }
+.gv-bar > span, .gv-meter > span { display: block; height: 100%; background: #234d9c; border-radius: 99px; }
+.gv-meter.is-small { display: inline-block; width: 60px; vertical-align: middle; }
+.gv-star { color: #c99400; }
+.column-gv_featured { width: 32px; }
+.column-gv_complete { width: 110px; }
+.gv-picker { columns: 2 280px; margin: 0; }
+.gv-picker li { break-inside: avoid; }
+.gv-list { list-style: disc; padding-left: 20px; }
+
+/* Ficha del establecimiento */
+#gv_details .inside { margin: 0; padding: 0; }
+.gv-tablist { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px 12px 0; border-bottom: 1px solid #dcdcde; background: #f6f7f7; }
+.gv-tablist button { border: 1px solid transparent; border-bottom: 0; background: none; padding: 9px 14px; margin-bottom: -1px; cursor: pointer; font-size: 13px; color: #2c3338; border-radius: 4px 4px 0 0; }
+.gv-tablist button[aria-selected="true"] { background: #fff; border-color: #dcdcde; color: #14213d; font-weight: 600; }
+.gv-tablist button:focus-visible { outline: 2px solid #234d9c; outline-offset: -2px; }
+.gv-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #c3c4c7; margin-left: 4px; vertical-align: middle; }
+.gv-dot.is-on { background: #1e6b45; }
+.gv-panel { padding: 12px 16px 16px; }
+.gv-tabs.is-ready .gv-panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.gv-panel-title { margin: 10px 0 6px; font-size: 14px; }
+.gv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 20px; }
+.gv-wide { grid-column: 1 / -1; }
+.gv-label { display: block; margin-bottom: 4px; font-weight: 600; }
+.gv-checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.gv-field .description { margin-top: 4px; }
+.gv-field .gv-hint { color: #1e6b45; }
+.gv-field .gv-hint.is-error { color: #b32d2e; }
+.gv-hours { max-width: 620px; }
+.gv-hours input[type="time"] { width: 120px; }
+.gv-hours tr.is-closed input[type="time"] { opacity: .45; }
+#postexcerpt textarea { width: 100%; }
