@@ -183,7 +183,7 @@ final class SettingsPages {
 		self::field( $o, 'contact_whatsapp', __( 'WhatsApp', 'guia-viajero' ), array( 'type' => 'tel', 'placeholder' => '300 123 4567' ) );
 		self::field( $o, 'contact_address', __( 'Dirección', 'guia-viajero' ) );
 		self::field( $o, 'about', __( 'Quiénes somos (texto corto)', 'guia-viajero' ), array( 'type' => 'textarea' ) );
-		self::field( $o, 'register_url', __( 'Enlace para registrar establecimientos', 'guia-viajero' ), array( 'type' => 'url', 'help' => __( 'Formulario, WhatsApp (https://wa.me/57…) o correo (mailto:…). Vacío oculta el botón «Registra tu establecimiento».', 'guia-viajero' ) ) );
+		self::field( $o, 'register_url', __( 'Enlace para registrar establecimientos', 'guia-viajero' ), array( 'type' => 'url', 'help' => __( 'Formulario, WhatsApp (https://wa.me/57…) o correo (mailto:…). Vacío: si el registro de negocios está abierto (Guía Viajero → Acceso y registro), el botón lleva al formulario de registro; si no, a la sección informativa de la portada.', 'guia-viajero' ) ) );
 		echo '</table>';
 
 		echo '<h2>' . esc_html__( 'Redes de Guía Viajero', 'guia-viajero' ) . '</h2><table class="form-table" role="presentation">';

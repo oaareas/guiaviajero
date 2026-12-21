@@ -76,6 +76,7 @@ final class Migrator {
 
 	private static function install(): void {
 		self::capabilities();
+		\GuiaViajero\Auth\Owners::install_role();
 		self::migrate_settings();
 		// Los términos se crean en la siguiente carga, ya con las taxonomías registradas (ver maybe_flush).
 		update_option( 'gv_seed_terms', 1, false );
@@ -142,6 +143,11 @@ final class Migrator {
 				$settings['register_url'] = esc_url_raw( $register );
 			}
 			add_option( Options::SETTINGS, $settings );
+		}
+
+		if ( false === get_option( \GuiaViajero\Auth\Settings::OPTION ) ) {
+			// Guarda secretos: sin autocarga.
+			add_option( \GuiaViajero\Auth\Settings::OPTION, \GuiaViajero\Auth\Settings::defaults(), '', false );
 		}
 
 		if ( false === get_option( Options::HOME ) ) {

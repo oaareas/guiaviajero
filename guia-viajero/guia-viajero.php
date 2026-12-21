@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Guía Viajero
- * Description:       Administración del directorio de Guía Viajero: establecimientos, municipios, categorías, tarjetas digitales, portada, configuración, buscador, SEO y conexión con Meta.
- * Version:           1.0.0
+ * Description:       Administración del directorio de Guía Viajero: establecimientos, municipios, categorías, tarjetas digitales, portada, configuración, buscador, SEO, conexión con Meta y acceso de dueños de negocios (Google y Facebook).
+ * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Guía Viajero
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GV_VERSION', '1.0.0' );
+define( 'GV_VERSION', '1.2.0' );
 define( 'GV_FILE', __FILE__ );
 define( 'GV_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GV_URL', plugin_dir_url( __FILE__ ) );
