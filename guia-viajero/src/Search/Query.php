@@ -77,7 +77,7 @@ final class Query {
 	public static function url( array $args = array() ): string {
 		$base = (string) get_post_type_archive_link( PostTypes::POST_TYPE );
 		$args = array_filter( array_intersect_key( $args, array_flip( array( 'buscar', 'mun', 'cat', 'tipo' ) ) ), static fn( $v ) => '' !== (string) $v );
-		return $args ? add_query_arg( array_map( 'rawurlencode', $args ), $base ) : $base;
+		return $args ? add_query_arg( $args, $base ) : $base;
 	}
 
 	/**

@@ -19,10 +19,9 @@ $gvd_total  = (int) $wp_query->found_posts;
 $gvd_paged  = max( 1, (int) get_query_var( 'paged' ) );
 $gvd_shown  = min( $gvd_total, ( $gvd_paged - 1 ) * (int) $wp_query->get( 'posts_per_page' ) + (int) $wp_query->post_count );
 $gvd_base   = get_post_type_archive_link( 'establecimiento' );
-$gvd_muns   = get_terms( array( 'taxonomy' => 'municipio', 'hide_empty' => false ) );
-$gvd_cats   = get_terms( array( 'taxonomy' => 'categoria_establecimiento', 'hide_empty' => false ) );
-$gvd_muns   = is_wp_error( $gvd_muns ) ? array() : $gvd_muns;
-$gvd_cats   = is_wp_error( $gvd_cats ) ? array() : $gvd_cats;
+// Términos en el orden configurado (campo «Orden» de cada municipio o categoría), desde la caché de facetas.
+$gvd_muns   = array_map( static fn( $t ) => (object) $t, gv_terms( 'municipio' ) );
+$gvd_cats   = array_map( static fn( $t ) => (object) $t, array_filter( gv_terms( 'categoria_establecimiento' ), static fn( $t ) => 0 === $t['parent'] ) );
 $gvd_active = '' !== $gvd_f['buscar'] || $gvd_f['mun'] || $gvd_f['cat'];
 $gvd_mun_t  = $gvd_f['mun'] ? get_term_by( 'slug', $gvd_f['mun'], 'municipio' ) : null;
 $gvd_cat_t  = $gvd_f['cat'] ? get_term_by( 'slug', $gvd_f['cat'], 'categoria_establecimiento' ) : null;

@@ -141,8 +141,15 @@ final class PostTypes {
 		);
 
 		if ( taxonomy_exists( self::TOWN ) ) {
-			// Registrada por el plugin de destinos mientras siga activo: solo se asocia.
+			// Registrada por el plugin de destinos mientras siga activo: se asocia y se le dan los mismos
+			// permisos del directorio, para que el rol «Gestor del directorio» pueda administrarla y asignarla.
 			register_taxonomy_for_object_type( self::TOWN, self::POST_TYPE );
+			$tax = get_taxonomy( self::TOWN );
+			if ( $tax ) {
+				foreach ( self::term_capabilities() as $key => $cap ) {
+					$tax->cap->$key = $cap;
+				}
+			}
 			return;
 		}
 

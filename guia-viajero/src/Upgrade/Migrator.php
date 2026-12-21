@@ -64,6 +64,10 @@ final class Migrator {
 	 * Vacía las reglas de URL una sola vez, ya con el tipo de contenido registrado.
 	 */
 	public static function maybe_flush(): void {
+		if ( get_option( 'gv_seed_terms' ) && taxonomy_exists( PostTypes::TOWN ) && taxonomy_exists( PostTypes::CATEGORY ) ) {
+			delete_option( 'gv_seed_terms' );
+			PostTypes::seed_terms();
+		}
 		if ( get_option( 'gv_flush_rewrite' ) ) {
 			delete_option( 'gv_flush_rewrite' );
 			flush_rewrite_rules( false );
@@ -73,9 +77,8 @@ final class Migrator {
 	private static function install(): void {
 		self::capabilities();
 		self::migrate_settings();
-		if ( taxonomy_exists( PostTypes::TOWN ) && taxonomy_exists( PostTypes::CATEGORY ) ) {
-			PostTypes::seed_terms();
-		}
+		// Los términos se crean en la siguiente carga, ya con las taxonomías registradas (ver maybe_flush).
+		update_option( 'gv_seed_terms', 1, false );
 		update_option( 'gv_flush_rewrite', 1, false );
 		update_option( self::VERSION_OPTION, GV_VERSION, false );
 	}

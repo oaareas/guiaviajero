@@ -63,7 +63,7 @@ final class Featured {
 				'post_type'      => PostTypes::POST_TYPE,
 				'post_status'    => 'any',
 				'fields'         => 'ids',
-				'posts_per_page' => 200,
+				'posts_per_page' => -1,
 				'no_found_rows'  => true,
 				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery
 					array( 'key' => Registry::meta_key( 'destacado_hasta' ), 'value' => $today, 'compare' => '<', 'type' => 'DATE' ),
