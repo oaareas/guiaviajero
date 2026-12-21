@@ -216,7 +216,7 @@ final class Social {
 	 * @param array<string, mixed> $identity
 	 */
 	private function link( Provider $provider, array $identity, int $user_id ): void {
-		$back = admin_url( 'profile.php' );
+		$back = Owners::is_owner() ? \GuiaViajero\Portal\Portal::account_url() : admin_url( 'profile.php' );
 		if ( ! $user_id || get_current_user_id() !== $user_id ) {
 			wp_safe_redirect( add_query_arg( 'gv_auth', 'link_failed', $back ) );
 			exit;

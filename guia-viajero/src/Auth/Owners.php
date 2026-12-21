@@ -89,6 +89,7 @@ final class Owners {
 			return $user_id;
 		}
 		update_user_meta( $user_id, '_gv_signup_source', sanitize_key( (string) ( $data['source'] ?? 'form' ) ) );
+		update_user_meta( $user_id, \GuiaViajero\Portal\Account::PASSWORD_SET, '' !== (string) ( $data['password'] ?? '' ) ? 1 : 0 );
 		update_user_meta( $user_id, '_gv_signup_date', gmdate( 'c' ) );
 
 		/** Aviso al administrador (WordPress) y punto de extensión propio. */
@@ -116,11 +117,11 @@ final class Owners {
 			return;
 		}
 		global $pagenow;
-		// Pueden usar la pantalla de perfil para cambiar contraseña o conectar Google.
-		if ( in_array( $pagenow, array( 'profile.php', 'admin-post.php' ), true ) ) {
+		if ( 'admin-post.php' === $pagenow ) {
 			return;
 		}
-		wp_safe_redirect( Portal::url() );
+		// Su perfil vive en «Mi cuenta», con la marca y solo lo necesario.
+		wp_safe_redirect( 'profile.php' === $pagenow ? Portal::account_url() : Portal::url() );
 		exit;
 	}
 

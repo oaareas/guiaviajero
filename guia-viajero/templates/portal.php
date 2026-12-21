@@ -12,7 +12,6 @@ defined( 'ABSPATH' ) || exit;
 use GuiaViajero\Portal\Portal;
 
 $gvp_user     = wp_get_current_user();
-$gvp_name     = $gvp_user->first_name ? $gvp_user->first_name : $gvp_user->display_name;
 $gvp_errors   = Portal::errors();
 $gvp_list     = Portal::my_listings();
 $gvp_can      = Portal::can_submit();
@@ -37,24 +36,7 @@ $gvp_show_err = static function ( string $k ) use ( $gvp_err ): void {
 get_header();
 ?>
 <main id="contenido" class="gvp">
-	<section class="gvp-hero">
-		<div class="gv-container gvp-hero-inner">
-			<div>
-				<p class="gvp-kicker"><?php esc_html_e( 'Mi negocio', 'guia-viajero' ); ?></p>
-				<h1>
-					<?php
-					/* translators: %s: nombre de la persona */
-					printf( esc_html__( 'Hola, %s', 'guia-viajero' ), esc_html( $gvp_name ) );
-					?>
-				</h1>
-				<p class="gvp-lead"><?php esc_html_e( 'Desde aquí envías tu negocio a Guía Viajero y sigues el estado de tus solicitudes.', 'guia-viajero' ); ?></p>
-			</div>
-			<nav class="gvp-account" aria-label="<?php esc_attr_e( 'Mi cuenta', 'guia-viajero' ); ?>">
-				<a href="<?php echo esc_url( admin_url( 'profile.php' ) ); ?>"><?php esc_html_e( 'Mi cuenta y contraseña', 'guia-viajero' ); ?></a>
-				<a href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Salir', 'guia-viajero' ); ?></a>
-			</nav>
-		</div>
-	</section>
+	<?php require \GuiaViajero\Frontend\Templates::locate( 'portal-head.php' ); ?>
 
 	<div class="gv-container gvp-body">
 		<?php if ( $gvp_welcome ) : ?>

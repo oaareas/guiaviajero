@@ -87,7 +87,18 @@ final class Portal {
 		return (bool) get_query_var( self::VAR );
 	}
 
+	/** Página «Mi cuenta» (/mi-negocio/cuenta/). */
+	public static function account_url( array $args = array() ): string {
+		$url = get_option( 'permalink_structure' ) ? home_url( '/' . self::SLUG . '/cuenta/' ) : add_query_arg( self::VAR, 'cuenta', home_url( '/' ) );
+		return $args ? add_query_arg( $args, $url ) : $url;
+	}
+
+	public static function is_account(): bool {
+		return 'cuenta' === get_query_var( self::VAR );
+	}
+
 	public function rewrite(): void {
+		add_rewrite_rule( '^' . self::SLUG . '/cuenta/?$', 'index.php?' . self::VAR . '=cuenta', 'top' );
 		add_rewrite_rule( '^' . self::SLUG . '/?$', 'index.php?' . self::VAR . '=1', 'top' );
 	}
 
@@ -100,8 +111,12 @@ final class Portal {
 		}
 		nocache_headers();
 		if ( ! is_user_logged_in() ) {
-			wp_safe_redirect( wp_login_url( self::url() ) );
+			wp_safe_redirect( wp_login_url( self::is_account() ? self::account_url() : self::url() ) );
 			exit;
+		}
+		if ( self::is_account() ) {
+			Account::route();
+			return;
 		}
 		if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && isset( $_POST['gv_portal_nonce'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.NonceVerification.Missing
 			$id = $this->submit();
@@ -113,7 +128,10 @@ final class Portal {
 	}
 
 	public function template( string $template ): string {
-		return self::is_portal() ? Templates::locate( 'portal.php', true ) : $template;
+		if ( ! self::is_portal() ) {
+			return $template;
+		}
+		return Templates::locate( self::is_account() ? 'portal-account.php' : 'portal.php', true );
 	}
 
 	/**
@@ -122,7 +140,7 @@ final class Portal {
 	 */
 	public function title( array $parts ): array {
 		if ( self::is_portal() ) {
-			$parts['title'] = __( 'Mi negocio', 'guia-viajero' );
+			$parts['title'] = self::is_account() ? __( 'Mi cuenta', 'guia-viajero' ) : __( 'Mi negocio', 'guia-viajero' );
 		}
 		return $parts;
 	}
