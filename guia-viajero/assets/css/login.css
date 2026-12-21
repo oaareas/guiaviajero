@@ -453,6 +453,14 @@ body.gv-auth .gv-auth-switch {
 body.gv-auth #backtoblog { margin-top: 12px; font-size: 14px; }
 body.gv-auth .privacy-policy-page-link { margin: 16px 0 0; text-align: center; font-size: 14px; }
 
+/* Verificación antibots (reCAPTCHA o Turnstile) */
+body.gv-auth #login form > .gv-captcha { margin: 4px 0 20px; min-height: 65px; }
+.gv-captcha .g-recaptcha,
+.gv-captcha .cf-turnstile { max-width: 100%; }
+@media (max-width: 360px) {
+	.gv-captcha .g-recaptcha { transform: scale(.9); transform-origin: 0 0; }
+}
+
 /* Trampa antispam fuera de pantalla (no display:none, que algunos bots detectan). */
 .gv-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 

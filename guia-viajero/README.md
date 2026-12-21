@@ -55,3 +55,9 @@ wp guia-viajero asignar-tipos --dry-run           # tipo de servicio desde la de
 - **Facebook**: implementado (Graph API `v26.0`, `appsecret_proof`) pero apagado hasta tener App ID y clave. Su correo no se considera verificado: nunca abre una cuenta existente por coincidir el correo.
 - **Ajustes**: Guía Viajero → Acceso y registro (opción `gv_auth`, sin autocarga; secretos de solo escritura). La casilla «Registro público» es el ajuste de WordPress `users_can_register`.
 - Si «Enlace para registrar establecimientos» está vacío y el registro está abierto, los botones «Registra tu establecimiento» del tema llevan al registro (o a «Mi negocio» con sesión).
+
+## Verificación antibots (1.2.0)
+
+- `Auth\Captcha`: Google reCAPTCHA v2 (casilla) o Cloudflare Turnstile en Entrar, Registro y Recuperar contraseña (cada uno se activa aparte). Apagado hasta elegir proveedor y pegar ambas claves.
+- Validación en el servidor (`siteverify`) con IP y dominio; token de un solo uso por petición. No afecta el acceso con Google/Facebook, XML-RPC ni REST.
+- Contra quedarse fuera: si la clave secreta es inválida o el proveedor no responde, Entrar deja pasar y aparece un aviso en el escritorio (Registro y Recuperar sí se rechazan). Emergencia: `define( 'GV_DISABLE_CAPTCHA', true );` en `wp-config.php`. «Entrar» viene desmarcado por defecto.

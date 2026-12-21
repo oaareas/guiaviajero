@@ -49,6 +49,7 @@ final class Plugin {
 			'owners'    => new Auth\Owners(),
 			'social'    => new Auth\Social(),
 			'login'     => new Auth\LoginScreen(),
+			'captcha'   => new Auth\Captcha(),
 			'portal'    => new Portal\Portal(),
 		);
 

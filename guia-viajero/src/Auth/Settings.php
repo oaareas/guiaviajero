@@ -46,6 +46,14 @@ final class Settings {
 			'terms_url'         => '',
 			'privacy_url'       => '',
 			'max_pending'       => 3,
+			'captcha_provider'   => 'none',
+			'recaptcha_site_key' => '',
+			'recaptcha_secret'   => '',
+			'turnstile_site_key' => '',
+			'turnstile_secret'   => '',
+			'captcha_on_login'   => '0',
+			'captcha_on_register' => '1',
+			'captcha_on_lost'    => '1',
 		);
 	}
 
@@ -150,7 +158,17 @@ final class Settings {
 		$out['facebook_enabled'] = empty( $input['facebook_enabled'] ) ? '0' : '1';
 		$out['facebook_app_id']  = preg_replace( '/\D+/', '', (string) ( $input['facebook_app_id'] ?? '' ) );
 
-		foreach ( array( 'google_secret', 'facebook_secret' ) as $key ) {
+		$provider                = (string) ( $input['captcha_provider'] ?? 'none' );
+		$out['captcha_provider'] = isset( Captcha::providers()[ $provider ] ) ? $provider : 'none';
+		foreach ( array_keys( Captcha::providers() ) as $cp ) {
+			$out[ $cp . '_site_key' ] = preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) ( $input[ $cp . '_site_key' ] ?? '' ) );
+		}
+		foreach ( array( 'login', 'register', 'lost' ) as $where ) {
+			$out[ 'captcha_on_' . $where ] = empty( $input[ 'captcha_on_' . $where ] ) ? '0' : '1';
+		}
+		Captcha::clear_notice();
+
+		foreach ( array( 'google_secret', 'facebook_secret', 'recaptcha_secret', 'turnstile_secret' ) as $key ) {
 			$value = trim( sanitize_text_field( (string) ( $input[ $key ] ?? '' ) ) );
 			if ( ! empty( $input[ $key . '_clear' ] ) ) {
 				$out[ $key ] = '';
@@ -175,6 +193,10 @@ final class Settings {
 				$out[ $id . '_enabled' ] = '0';
 				add_settings_error( self::OPTION, $id . '-incomplete', sprintf( /* translators: %s: Google o Facebook */ __( 'No se activó el acceso con %s: faltan el identificador o la clave secreta.', 'guia-viajero' ), 'google' === $id ? 'Google' : 'Facebook' ) );
 			}
+		}
+
+		if ( 'none' !== $out['captcha_provider'] && ( '' === $out[ $out['captcha_provider'] . '_site_key' ] || '' === $out[ $out['captcha_provider'] . '_secret' ] ) ) {
+			add_settings_error( self::OPTION, 'captcha-incomplete', __( 'La verificación antibots queda apagada hasta que pegues la clave del sitio y la clave secreta del proveedor elegido.', 'guia-viajero' ), 'warning' );
 		}
 
 		self::flush();
@@ -223,6 +245,40 @@ final class Settings {
 		self::input( 'terms_url', __( 'Página de términos y condiciones', 'guia-viajero' ), 'url', $v, __( 'Se enlaza en el formulario de registro. Recomendado antes de abrir el registro.', 'guia-viajero' ), 'https://' );
 		self::input( 'privacy_url', __( 'Política de tratamiento de datos', 'guia-viajero' ), 'url', $v, __( 'Exigida por la Ley 1581 de 2012 (Habeas Data). Vacío usa la página de privacidad de WordPress, si existe.', 'guia-viajero' ), 'https://' );
 		echo '</table>';
+
+		/* Antibots */
+		echo '<h2>' . esc_html__( 'Verificación antibots', 'guia-viajero' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Frena registros falsos y ataques de contraseña. Se valida en el servidor y no afecta «Continuar con Google». Queda apagada hasta que pegues las dos claves del proveedor elegido.', 'guia-viajero' ) . '</p>';
+		echo '<table class="form-table" role="presentation"><tr><th scope="row">' . esc_html__( 'Proveedor', 'guia-viajero' ) . '</th><td><fieldset><legend class="screen-reader-text">' . esc_html__( 'Proveedor', 'guia-viajero' ) . '</legend>';
+		echo '<label><input type="radio" name="' . esc_attr( $o ) . '[captcha_provider]" value="none" ' . checked( 'none', (string) $v['captcha_provider'], false ) . '> ' . esc_html__( 'Ninguno', 'guia-viajero' ) . '</label><br>';
+		foreach ( Captcha::providers() as $cid => $cp ) {
+			echo '<label><input type="radio" name="' . esc_attr( $o ) . '[captcha_provider]" value="' . esc_attr( $cid ) . '" ' . checked( $cid, (string) $v['captcha_provider'], false ) . '> ' . esc_html( $cp['name'] ) . '</label><br>';
+		}
+		$active = Captcha::provider();
+		echo '<p class="description">' . esc_html( $active ? sprintf( /* translators: %s: proveedor */ __( 'Activo: %s.', 'guia-viajero' ), Captcha::providers()[ $active ]['name'] ) : __( 'Estado: apagado.', 'guia-viajero' ) ) . '</p>';
+		echo '</fieldset></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Dónde se pide', 'guia-viajero' ) . '</th><td><fieldset><legend class="screen-reader-text">' . esc_html__( 'Dónde se pide', 'guia-viajero' ) . '</legend>';
+		foreach ( array( 'register' => __( 'Registro de negocios', 'guia-viajero' ), 'lost' => __( 'Recuperar contraseña', 'guia-viajero' ), 'login' => __( 'Entrar', 'guia-viajero' ) ) as $where => $label ) {
+			echo '<label><input type="checkbox" name="' . esc_attr( $o . '[captcha_on_' . $where . ']' ) . '" value="1" ' . checked( '1', (string) $v[ 'captcha_on_' . $where ], false ) . '> ' . esc_html( $label ) . '</label><br>';
+		}
+		echo '<p class="description">' . esc_html__( 'Activa «Entrar» solo después de comprobar en una ventana privada que la verificación aparece y deja registrarse: si la clave del sitio no corresponde al dominio, nadie podría entrar. Si te quedas fuera, añade define( \'GV_DISABLE_CAPTCHA\', true ); a wp-config.php.', 'guia-viajero' ) . '</p></fieldset></td></tr></table>';
+		foreach ( Captcha::providers() as $cid => $cp ) {
+			echo '<h3>' . esc_html( $cp['name'] ) . '</h3><p>';
+			printf(
+				/* translators: 1: enlace a la consola del proveedor, 2: dominio */
+				esc_html__( 'Crea las claves en %1$s para el dominio %2$s y pégalas aquí.', 'guia-viajero' ),
+				'<a href="' . esc_url( $cp['keys'] ) . '" target="_blank" rel="noopener">' . esc_html( 'recaptcha' === $cid ? 'Google reCAPTCHA (tipo «Desafío v2 – casilla No soy un robot»)' : 'Cloudflare → Turnstile (modo «Gestionado»)' ) . '</a>',
+				'<code>' . esc_html( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) . '</code>'
+			);
+			echo '</p><table class="form-table" role="presentation">';
+			self::input( $cid . '_site_key', __( 'Clave del sitio', 'guia-viajero' ), 'text', $v );
+			$has = '' !== (string) $v[ $cid . '_secret' ];
+			self::input( $cid . '_secret', __( 'Clave secreta', 'guia-viajero' ), 'password', $v, $has ? __( 'Hay una clave guardada. Déjalo vacío para conservarla.', 'guia-viajero' ) : __( 'No se vuelve a mostrar después de guardarla.', 'guia-viajero' ) );
+			if ( $has ) {
+				echo '<tr><th scope="row">' . esc_html__( 'Borrar clave', 'guia-viajero' ) . '</th><td><label><input type="checkbox" name="' . esc_attr( $o . '[' . $cid . '_secret_clear]' ) . '" value="1"> ' . esc_html__( 'Eliminar la clave guardada', 'guia-viajero' ) . '</label></td></tr>';
+			}
+			echo '</table>';
+		}
 
 		/* Proveedores */
 		foreach ( self::providers() as $id => $provider ) {
