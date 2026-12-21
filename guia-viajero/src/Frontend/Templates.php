@@ -67,14 +67,89 @@ final class Templates {
 	}
 
 	/**
-	 * @param int|\WP_Post|null $post Establecimiento.
+	 * Imprime una tarjeta compacta.
+	 *
+	 * @param int|\WP_Post|null   $post Establecimiento.
+	 * @param array<string, mixed> $args heading: h2|h3 (nivel del nombre según la página).
 	 */
-	public static function card( $post = null ): void {
+	public static function card( $post = null, array $args = array() ): void {
 		$e = Establishment::get( $post );
 		if ( ! $e ) {
 			return;
 		}
+		$gv_args = wp_parse_args( $args, array( 'heading' => 'h2' ) );
+		$gv_args['heading'] = in_array( $gv_args['heading'], array( 'h2', 'h3', 'h4' ), true ) ? $gv_args['heading'] : 'h2';
 		include self::locate( 'card.php' );
+	}
+
+	/**
+	 * Icono de una categoría: el elegido en su ficha o uno según el nombre.
+	 *
+	 * @param array<string, mixed>|\WP_Term|string $term Término, faceta o slug.
+	 */
+	public static function category_icon( $term ): string {
+		$slug = is_string( $term ) ? $term : ( is_array( $term ) ? (string) ( $term['slug'] ?? '' ) : $term->slug );
+		$icon = is_array( $term ) ? (string) ( $term['icon'] ?? '' ) : ( $term instanceof \WP_Term ? (string) get_term_meta( $term->term_id, 'gv_icono', true ) : '' );
+		if ( $icon ) {
+			return $icon;
+		}
+		$map = array(
+			'alojamiento' => 'bed',
+			'experiencias' => 'compass',
+			'cafe'        => 'cup',
+			'gastronomia' => 'fork',
+			'artesanias'  => 'bag',
+			'transporte'  => 'bus',
+			'servicios'   => 'brief',
+		);
+		foreach ( $map as $needle => $name ) {
+			if ( str_starts_with( $slug, $needle ) ) {
+				return $name;
+			}
+		}
+		return 'pin';
+	}
+
+	/**
+	 * Horario estructurado para el navegador (estado «abierto ahora» sin depender de la caché de páginas).
+	 * Claves 0 (domingo) a 6 (sábado), como Date.getDay().
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function hours_for_js( int $id ): array {
+		$days = array( 'dom' => 0, 'lun' => 1, 'mar' => 2, 'mie' => 3, 'jue' => 4, 'vie' => 5, 'sab' => 6 );
+		$out  = array();
+		foreach ( \GuiaViajero\Data\Hours::structured( $id ) as $key => $d ) {
+			if ( isset( $days[ $key ] ) ) {
+				$out[ $days[ $key ] ] = array(
+					'o' => (string) ( $d['open'] ?? '' ),
+					'c' => (string) ( $d['close'] ?? '' ),
+					'x' => ! empty( $d['closed'] ),
+					'a' => ! empty( $d['h24'] ),
+				);
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Miga de pan visible.
+	 *
+	 * @param array<int, array{0:string, 1:string}> $items Pares [texto, url]; el último sin url.
+	 */
+	public static function breadcrumbs( array $items ): void {
+		echo '<nav class="gvd-crumbs" aria-label="' . esc_attr__( 'Ruta', 'guia-viajero' ) . '"><ol>';
+		$last = count( $items ) - 1;
+		foreach ( $items as $i => $item ) {
+			echo '<li>';
+			if ( $i < $last && '' !== $item[1] ) {
+				echo '<a href="' . esc_url( $item[1] ) . '">' . esc_html( $item[0] ) . '</a>';
+			} else {
+				echo '<span aria-current="page">' . esc_html( $item[0] ) . '</span>';
+			}
+			echo '</li>';
+		}
+		echo '</ol></nav>';
 	}
 
 	public static function icon( string $name ): string {
@@ -90,7 +165,9 @@ final class Templates {
 		if ( ! empty( $e['has_logo'] ) ) {
 			return '<div class="gvd-logo">' . get_the_post_thumbnail( (int) $e['id'], $size, array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ) . '</div>';
 		}
-		return '<div class="gvd-mono' . ( ! empty( $e['alt'] ) ? ' is-alt' : '' ) . '" aria-hidden="true">' . esc_html( (string) ( $e['initials'] ?? '' ) ) . '</div>';
+		// Tres tonos de la marca (azul, amarillo, cielo) para distinguir tarjetas vecinas sin fotos.
+		$tone = (int) ( $e['id'] ?? 0 ) % 3;
+		return '<div class="gvd-mono is-t' . $tone . '" aria-hidden="true">' . esc_html( (string) ( $e['initials'] ?? '' ) ) . '</div>';
 	}
 
 	public function enqueue(): void {
@@ -106,11 +183,17 @@ final class Templates {
 				'tracking' => Tracking::enabled(),
 				'endpoint' => Tracking::server_enabled() ? esc_url_raw( rest_url( 'gvd/v1/evento' ) ) : '',
 				'i18n'     => array(
-					'copied'   => __( 'Enlace copiado', 'guia-viajero' ),
-					'copyFail' => __( 'Selecciona el enlace y cópialo', 'guia-viajero' ),
-					'loading'  => __( 'Cargando…', 'guia-viajero' ),
-					/* translators: 1: mostrados, 2: total. */
-					'showing'  => __( 'Mostrando %1$s de %2$s', 'guia-viajero' ),
+					'copied'      => __( 'Enlace copiado', 'guia-viajero' ),
+					'copyFail'    => __( 'Copia este enlace:', 'guia-viajero' ),
+					'openNow'     => __( 'Abierto ahora', 'guia-viajero' ),
+					/* translators: %s: hora. */
+					'closesAt'    => __( 'cierra a las %s', 'guia-viajero' ),
+					/* translators: %s: hora. */
+					'opensAt'     => __( 'Abre a las %s', 'guia-viajero' ),
+					'closedNow'   => __( 'Cerrado ahora', 'guia-viajero' ),
+					'closedToday' => __( 'Hoy cerrado', 'guia-viajero' ),
+					'open24'      => __( 'Abierto 24 horas', 'guia-viajero' ),
+					'today'       => __( 'hoy', 'guia-viajero' ),
 				),
 			)
 		);

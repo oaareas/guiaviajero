@@ -41,8 +41,8 @@ function gv_establishment( $post = null ): array {
  *
  * @param int|WP_Post|null $post Establecimiento.
  */
-function gv_card( $post = null ): void {
-	Templates::card( $post );
+function gv_card( $post = null, array $args = array() ): void {
+	Templates::card( $post, $args );
 }
 
 /**
@@ -108,8 +108,8 @@ if ( ! function_exists( 'gvd_get' ) ) {
 	}
 
 	/** @param int|WP_Post|null $post Establecimiento. */
-	function gvd_card( $post = null ): void {
-		Templates::card( $post );
+	function gvd_card( $post = null, array $args = array() ): void {
+		Templates::card( $post, $args );
 	}
 
 	function gvd_meta( $post_id, $key ) {

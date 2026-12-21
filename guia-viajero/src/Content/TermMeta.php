@@ -24,14 +24,15 @@ final class TermMeta {
 	 */
 	public static function icons(): array {
 		return array(
-			''      => __( 'Automático', 'guia-viajero' ),
-			'bed'   => __( 'Cama (alojamiento)', 'guia-viajero' ),
-			'cup'   => __( 'Taza (café)', 'guia-viajero' ),
-			'food'  => __( 'Cubiertos (gastronomía)', 'guia-viajero' ),
-			'map'   => __( 'Mapa (experiencias)', 'guia-viajero' ),
-			'bag'   => __( 'Bolsa (tiendas)', 'guia-viajero' ),
-			'leaf'  => __( 'Hoja (naturaleza)', 'guia-viajero' ),
-			'tool'  => __( 'Herramienta (servicios)', 'guia-viajero' ),
+			''        => __( 'Automático', 'guia-viajero' ),
+			'bed'     => __( 'Cama (alojamiento)', 'guia-viajero' ),
+			'compass' => __( 'Brújula (experiencias)', 'guia-viajero' ),
+			'cup'     => __( 'Taza (café)', 'guia-viajero' ),
+			'fork'    => __( 'Cubiertos (gastronomía)', 'guia-viajero' ),
+			'bag'     => __( 'Bolsa (tiendas)', 'guia-viajero' ),
+			'bus'     => __( 'Bus (transporte)', 'guia-viajero' ),
+			'brief'   => __( 'Maletín (servicios)', 'guia-viajero' ),
+			'leaf'    => __( 'Hoja (naturaleza)', 'guia-viajero' ),
 		);
 	}
 

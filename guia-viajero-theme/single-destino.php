@@ -1,71 +1,64 @@
 <?php
 /**
- * Single destination.
+ * Ficha de un destino (plugin «Destinos del Quindío»), mientras siga activo.
  *
  * @package GuiaViajero
  */
 
 get_header();
+
 while ( have_posts() ) :
 	the_post();
-	$municipalities = get_the_terms( get_the_ID(), 'municipio' );
-	$categories     = get_the_terms( get_the_ID(), 'tipo_destino' );
-	$municipality   = is_array( $municipalities ) && ! empty( $municipalities ) ? $municipalities[0]->name : '';
-	$category       = is_array( $categories ) && ! empty( $categories ) ? $categories[0]->name : '';
-	$fields         = array(
-		__( 'Dirección', 'guia-viajero' ) => get_post_meta( get_the_ID(), '_gv_direccion', true ),
-		__( 'Horario', 'guia-viajero' )   => get_post_meta( get_the_ID(), '_gv_horario', true ),
-		__( 'Precio', 'guia-viajero' )    => get_post_meta( get_the_ID(), '_gv_precio', true ),
-		__( 'Duración', 'guia-viajero' )  => get_post_meta( get_the_ID(), '_gv_duracion', true ),
+	$gv_id    = get_the_ID();
+	$gv_mun   = get_the_terms( $gv_id, 'municipio' );
+	$gv_kind  = get_the_terms( $gv_id, 'tipo_destino' );
+	$gv_facts = array_filter(
+		array(
+			__( 'Dirección', 'guia-viajero' ) => (string) get_post_meta( $gv_id, '_gv_direccion', true ),
+			__( 'Horario', 'guia-viajero' )   => (string) get_post_meta( $gv_id, '_gv_horario', true ),
+			__( 'Precio', 'guia-viajero' )    => (string) get_post_meta( $gv_id, '_gv_precio', true ),
+			__( 'Duración', 'guia-viajero' )  => (string) get_post_meta( $gv_id, '_gv_duracion', true ),
+		)
 	);
-	$maps_url       = get_post_meta( get_the_ID(), '_gv_mapa', true );
-	$website_url    = get_post_meta( get_the_ID(), '_gv_web', true );
-	$phone          = get_post_meta( get_the_ID(), '_gv_telefono', true );
+	$gv_map   = (string) get_post_meta( $gv_id, '_gv_mapa', true );
+	$gv_web   = (string) get_post_meta( $gv_id, '_gv_web', true );
+	$gv_phone = preg_replace( '/[^0-9+]/', '', (string) get_post_meta( $gv_id, '_gv_telefono', true ) );
+	$gv_meta  = array_filter(
+		array(
+			is_array( $gv_kind ) && $gv_kind ? $gv_kind[0]->name : '',
+			is_array( $gv_mun ) && $gv_mun ? $gv_mun[0]->name . ', Quindío' : '',
+		)
+	);
 	?>
-	<main id="contenido" class="single-destination">
-		<section class="single-hero">
-			<div class="single-hero-image">
-				<?php if ( has_post_thumbnail() ) : ?>
-					<?php the_post_thumbnail( 'full' ); ?>
-				<?php else : ?>
-					<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=2000&amp;q=90" alt="<?php echo esc_attr( get_the_title() ); ?>">
+	<main id="contenido" class="gv-page">
+		<div class="gv-container">
+			<article <?php post_class( 'gv-article' ); ?>>
+				<p><a href="<?php echo esc_url( get_post_type_archive_link( 'destino' ) ); ?>"><?php esc_html_e( '← Todos los lugares', 'guia-viajero' ); ?></a></p>
+				<header class="gv-page-head">
+					<?php if ( $gv_meta ) : ?><span class="gv-list-meta"><?php echo esc_html( implode( ' · ', $gv_meta ) ); ?></span><?php endif; ?>
+					<h1><?php the_title(); ?></h1>
+				</header>
+				<div class="gv-prose"><?php the_content(); ?></div>
+
+				<?php if ( $gv_facts ) : ?>
+					<dl class="gv-facts">
+						<?php foreach ( $gv_facts as $gv_label => $gv_value ) : ?>
+							<div><dt><?php echo esc_html( $gv_label ); ?></dt><dd><?php echo esc_html( $gv_value ); ?></dd></div>
+						<?php endforeach; ?>
+					</dl>
 				<?php endif; ?>
-			</div>
-			<div class="single-hero-shade"></div>
-			<div class="container single-hero-content">
-				<a class="back-link" href="<?php echo esc_url( get_post_type_archive_link( 'destino' ) ); ?>">← <?php esc_html_e( 'Todos los lugares', 'guia-viajero' ); ?></a>
-				<?php if ( $category ) : ?><span class="single-category"><?php echo esc_html( $category ); ?></span><?php endif; ?>
-				<h1><?php the_title(); ?></h1>
-				<?php if ( $municipality ) : ?><p class="single-location"><span aria-hidden="true">⌖</span><?php echo esc_html( $municipality ); ?>, <?php esc_html_e( 'Quindío', 'guia-viajero' ); ?></p><?php endif; ?>
-			</div>
-		</section>
-		<section class="section single-body">
-			<div class="container single-layout">
-				<article class="single-description">
-					<p class="eyebrow"><span class="eyebrow-line"></span><?php esc_html_e( 'Conoce este lugar', 'guia-viajero' ); ?></p>
-					<div class="entry-content"><?php the_content(); ?></div>
-					<?php if ( $phone ) : ?>
-						<p><a class="text-link" href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $phone ) ); ?>"><?php esc_html_e( 'Llamar para consultar', 'guia-viajero' ); ?><span aria-hidden="true">↗</span></a></p>
-					<?php endif; ?>
-					<?php if ( $website_url ) : ?>
-						<p><a class="button button-outline" href="<?php echo esc_url( $website_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Visitar sitio oficial', 'guia-viajero' ); ?><span aria-hidden="true">↗</span></a></p>
-					<?php endif; ?>
-				</article>
-				<aside class="destination-facts">
-					<h2><?php esc_html_e( 'Antes de ir', 'guia-viajero' ); ?></h2>
-					<?php foreach ( $fields as $label => $value ) : ?>
-						<?php if ( $value ) : ?>
-							<div class="fact-row"><span><?php echo esc_html( $label ); ?></span><strong><?php echo esc_html( $value ); ?></strong></div>
-						<?php endif; ?>
-					<?php endforeach; ?>
-					<?php if ( $maps_url ) : ?>
-						<a class="button button-dark button-wide" href="<?php echo esc_url( $maps_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Cómo llegar', 'guia-viajero' ); ?><span aria-hidden="true">↗</span></a>
-					<?php endif; ?>
-					<p class="facts-note"><?php esc_html_e( 'Confirma horarios y tarifas directamente con el lugar antes de tu visita.', 'guia-viajero' ); ?></p>
-				</aside>
-			</div>
-		</section>
+
+				<?php if ( $gv_phone || $gv_web || $gv_map ) : ?>
+					<p class="gv-actions">
+						<?php if ( $gv_phone ) : ?><a class="gv-btn gv-btn-sun" href="<?php echo esc_url( 'tel:' . $gv_phone ); ?>"><?php esc_html_e( 'Llamar', 'guia-viajero' ); ?></a><?php endif; ?>
+						<?php if ( $gv_map ) : ?><a class="gv-btn gv-btn-blue" href="<?php echo esc_url( $gv_map ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Cómo llegar', 'guia-viajero' ); ?></a><?php endif; ?>
+						<?php if ( $gv_web ) : ?><a class="gv-btn gv-btn-line" href="<?php echo esc_url( $gv_web ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Sitio oficial', 'guia-viajero' ); ?></a><?php endif; ?>
+					</p>
+				<?php endif; ?>
+			</article>
+		</div>
 	</main>
 	<?php
 endwhile;
+
 get_footer();

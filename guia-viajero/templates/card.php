@@ -1,84 +1,88 @@
 <?php
 /**
- * Tarjeta compacta del directorio (concepto C).
+ * Tarjeta compacta de un establecimiento.
  *
- * Variable disponible: $e, el resultado de gvd_get().
- * Toda la tarjeta abre la ficha (enlace del nombre extendido con CSS); los botones quedan encima y funcionan por separado.
+ * Reglas (diseño aprobado, Fase 3):
+ * - Botón principal según el dato disponible: WhatsApp → Llamar → Sitio web → Cómo llegar.
+ * - «Cómo llegar» siempre existe (si no hay enlace de mapa se arma con dirección y municipio).
+ * - Los campos vacíos no se muestran, ni sus iconos.
+ * - Redes en la tarjeta: solo Facebook, Instagram, Telegram y WhatsApp.
+ * - Sin logotipo, monograma con las iniciales.
  *
- * @package GuiaViajeroDirectorio
+ * Variables: $e (datos de Establishment::get) y $gv_args (heading).
+ * Un tema puede reemplazarla copiándola en su carpeta guia-viajero/card.php.
+ *
+ * @package GuiaViajero
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
+defined( 'ABSPATH' ) || exit;
 
-$gvd_main_networks = array_filter(
-	$e['networks'],
-	static function ( $n ) {
-		return $n['main'];
-	}
+$gv_h       = $gv_args['heading'] ?? 'h2';
+$gv_id      = (int) $e['id'];
+$gv_meta    = implode( ' · ', array_filter( array( $e['type'] ?: $e['category'], $e['municipio'] ) ) );
+$gv_primary = $e['primary'];
+$gv_hours   = \GuiaViajero\Frontend\Templates::hours_for_js( $gv_id );
+$gv_name_id = 'gvd-n-' . $gv_id . '-' . wp_rand( 100, 999 );
+$gv_events  = array(
+	'whatsapp'    => array( 'Contact', 'wa' ),
+	'llamar'      => array( 'Contact', 'tel' ),
+	'web'         => array( 'ViewService', 'web' ),
+	'como-llegar' => array( 'FindLocation', 'mapa' ),
 );
+$gv_social = array();
+foreach ( array( 'facebook', 'instagram', 'telegram' ) as $gv_key ) {
+	if ( isset( $e['networks'][ $gv_key ] ) ) {
+		$gv_social[ $gv_key ] = $e['networks'][ $gv_key ];
+	}
+}
 ?>
-<article class="gvd-card" id="establecimiento-<?php echo (int) $e['id']; ?>">
-	<div class="gvd-card-body">
-		<div class="gvd-head">
-			<?php echo gvd_logo( $e ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en gvd_logo(). ?>
-			<div>
-				<h3 class="gvd-card-title"><a href="<?php echo esc_url( $e['url'] ); ?>"><?php echo esc_html( $e['name'] ); ?></a></h3>
-				<?php if ( $e['category'] || $e['municipio'] ) : ?>
-					<span class="gvd-cat"><?php echo esc_html( implode( ' · ', array_filter( array( $e['category'], $e['municipio'] ) ) ) ); ?></span>
-				<?php endif; ?>
-			</div>
+<article class="gvd-card<?php echo ! empty( $e['featured'] ) ? ' is-featured' : ''; ?>" aria-labelledby="<?php echo esc_attr( $gv_name_id ); ?>">
+	<div class="gvd-card-head">
+		<?php echo \GuiaViajero\Frontend\Templates::logo( $e ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapado en Templates::logo. ?>
+		<div class="gvd-card-id">
+			<<?php echo esc_html( $gv_h ); ?> class="gvd-card-title" id="<?php echo esc_attr( $gv_name_id ); ?>"><?php echo esc_html( $e['name'] ); ?></<?php echo esc_html( $gv_h ); ?>>
+			<?php if ( $gv_meta ) : ?>
+				<p class="gvd-card-meta"><?php echo esc_html( $gv_meta ); ?></p>
+			<?php endif; ?>
 		</div>
+	</div>
 
-		<?php if ( $e['excerpt'] ) : ?>
-			<p class="gvd-desc"><?php echo esc_html( $e['excerpt'] ); ?></p>
-		<?php endif; ?>
+	<?php if ( $e['excerpt'] ) : ?>
+		<p class="gvd-card-desc"><?php echo esc_html( wp_strip_all_tags( $e['excerpt'] ) ); ?></p>
+	<?php endif; ?>
 
-		<?php if ( $e['address'] || $e['whatsapp'] || $e['phones'] ) : ?>
-			<div class="gvd-rows">
-				<?php if ( $e['address'] ) : ?>
-					<span><?php echo gvd_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $e['address'] ); ?></span>
-				<?php endif; ?>
-				<?php if ( $e['whatsapp'] ) : ?>
-					<span><?php echo gvd_icon( 'wa' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text">WhatsApp: </span><?php echo esc_html( $e['whatsapp'] ); ?></span>
-				<?php elseif ( $e['phones'] ) : ?>
-					<span><?php echo gvd_icon( 'tel' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php esc_html_e( 'Teléfono:', 'guia-viajero' ); ?> </span><?php echo esc_html( $e['phones'][0] ); ?></span>
-				<?php endif; ?>
-			</div>
-		<?php endif; ?>
+	<?php if ( $e['address'] || $e['phones'] || $gv_hours ) : ?>
+		<ul class="gvd-card-facts">
+			<?php if ( $e['address'] ) : ?>
+				<li><?php echo gvd_icon( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="gvd-trunc"><?php echo esc_html( $e['address'] ); ?></span></li>
+			<?php endif; ?>
+			<?php if ( $e['phones'] ) : ?>
+				<li><?php echo gvd_icon( 'tel' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $e['phones'][0] ); ?></span></li>
+			<?php endif; ?>
+			<?php if ( $gv_hours ) : ?>
+				<li class="gvd-today" data-gvd-hours="<?php echo esc_attr( (string) wp_json_encode( $gv_hours ) ); ?>" hidden><?php echo gvd_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span data-gvd-hours-text></span></li>
+			<?php endif; ?>
+		</ul>
+	<?php endif; ?>
 
-		<?php if ( $e['tags'] ) : ?>
-			<ul class="gvd-chips" aria-label="<?php esc_attr_e( 'Servicios', 'guia-viajero' ); ?>">
-				<?php foreach ( $e['tags'] as $tag ) : ?>
-					<li><?php echo esc_html( $tag ); ?></li>
-				<?php endforeach; ?>
-			</ul>
-		<?php endif; ?>
+	<?php if ( $gv_social ) : ?>
+		<ul class="gvd-chips" aria-label="<?php esc_attr_e( 'Redes sociales', 'guia-viajero' ); ?>">
+			<?php foreach ( $gv_social as $gv_key => $gv_net ) : ?>
+				<li><a class="gvd-chip" href="<?php echo esc_url( $gv_net['url'] ); ?>" target="_blank" rel="noopener nofollow" <?php echo gvd_track( 'ViewSocial', $gv_key, $gv_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo gvd_icon( $gv_net['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $gv_net['label'] ); ?><span class="screen-reader-text"> <?php esc_html_e( '(se abre en otra pestaña)', 'guia-viajero' ); ?></span></a></li>
+			<?php endforeach; ?>
+		</ul>
+	<?php endif; ?>
 
-		<?php if ( $gvd_main_networks ) : ?>
-			<div class="gvd-soc">
-				<span><?php esc_html_e( 'Redes', 'guia-viajero' ); ?></span>
-				<?php foreach ( $gvd_main_networks as $gvd_key => $gvd_net ) : ?>
-					<?php /* translators: 1: red social, 2: nombre del establecimiento. */ ?>
-					<a class="gvd-ib" href="<?php echo esc_url( $gvd_net['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( sprintf( __( '%1$s de %2$s (abre en otra pestaña)', 'guia-viajero' ), $gvd_net['label'], $e['name'] ) ); ?>" <?php echo gvd_track( 'ViewSocial', $gvd_key, $e['id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo gvd_icon( $gvd_net['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-				<?php endforeach; ?>
-			</div>
-		<?php endif; ?>
-
-		<?php if ( $e['wa_link'] || $e['phones'] || $e['maps'] ) : ?>
-			<div class="gvd-acts">
-				<?php if ( $e['wa_link'] ) : ?>
-					<a class="gvd-btn" href="<?php echo esc_url( $e['wa_link'] ); ?>" target="_blank" rel="noopener" <?php echo gvd_track( 'Contact', 'whatsapp', $e['id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo gvd_icon( 'wa' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>WhatsApp</a>
-				<?php elseif ( $e['phones'] ) : ?>
-					<a class="gvd-btn" href="<?php echo esc_url( gvd_tel_link( $e['phones'][0] ), array( 'tel' ) ); ?>" <?php echo gvd_track( 'Contact', 'llamar', $e['id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo gvd_icon( 'tel' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Llamar', 'guia-viajero' ); ?></a>
-				<?php endif; ?>
-				<?php if ( $e['maps'] ) : ?>
-					<a class="gvd-btn is-outline" href="<?php echo esc_url( $e['maps'] ); ?>" target="_blank" rel="noopener" <?php echo gvd_track( 'FindLocation', 'como-llegar', $e['id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo gvd_icon( 'go' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Cómo llegar', 'guia-viajero' ); ?></a>
-				<?php endif; ?>
-			</div>
+	<div class="gvd-card-actions">
+		<?php
+		$gv_ev  = $gv_events[ $gv_primary['kind'] ] ?? array( 'Contact', $gv_primary['kind'] );
+		$gv_ext = in_array( $gv_primary['kind'], array( 'web', 'como-llegar', 'whatsapp' ), true );
+		?>
+		<a class="gvd-btn gvd-btn-primary<?php echo 'whatsapp' === $gv_primary['kind'] ? ' is-wa' : ''; ?>" href="<?php echo esc_url( $gv_primary['url'] ); ?>"<?php echo $gv_ext ? ' target="_blank" rel="noopener"' : ''; ?> aria-describedby="<?php echo esc_attr( $gv_name_id ); ?>" <?php echo gvd_track( $gv_ev[0], $gv_ev[1], $gv_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $gv_primary['label'] ); ?></a>
+		<?php if ( 'como-llegar' !== $gv_primary['kind'] && $e['maps'] ) : ?>
+			<a class="gvd-btn gvd-btn-ghost" href="<?php echo esc_url( $e['maps'] ); ?>" target="_blank" rel="noopener" aria-describedby="<?php echo esc_attr( $gv_name_id ); ?>" <?php echo gvd_track( 'FindLocation', 'mapa', $gv_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php esc_html_e( 'Cómo llegar', 'guia-viajero' ); ?></a>
 		<?php endif; ?>
 	</div>
-	<?php /* translators: %s: nombre del establecimiento. */ ?>
-	<a class="gvd-foot" href="<?php echo esc_url( $e['url'] ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Ver ficha completa de %s', 'guia-viajero' ), $e['name'] ) ); ?>"><?php esc_html_e( 'Ver ficha completa', 'guia-viajero' ); ?> <span aria-hidden="true">→</span></a>
+
+	<a class="gvd-card-more" href="<?php echo esc_url( $e['url'] ); ?>"><?php esc_html_e( 'Ver ficha completa', 'guia-viajero' ); ?><span class="screen-reader-text">: <?php echo esc_html( $e['name'] ); ?></span><?php echo gvd_icon( 'right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 </article>
