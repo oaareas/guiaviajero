@@ -209,7 +209,9 @@ final class LoginScreen {
 				? sprintf( __( 'Registrarme con %s', 'guia-viajero' ), $provider->name() )
 				/* translators: %s: Google o Facebook */
 				: sprintf( __( 'Continuar con %s', 'guia-viajero' ), $provider->name() );
-			$html .= '<a class="gv-social-btn gv-social-' . esc_attr( $id ) . '" href="' . esc_url( Social::start_url( $id, $redirect, $intent ) ) . '">' . self::provider_icon( $id ) . '<span>' . esc_html( $label ) . '</span></a>';
+			// En pantallas bajas los botones van lado a lado y solo muestran el nombre del proveedor;
+			// aria-label conserva la frase completa para lectores de pantalla.
+			$html .= '<a class="gv-social-btn gv-social-' . esc_attr( $id ) . '" href="' . esc_url( Social::start_url( $id, $redirect, $intent ) ) . '" aria-label="' . esc_attr( $label ) . '">' . self::provider_icon( $id ) . '<span class="gv-social-full" aria-hidden="true">' . esc_html( $label ) . '</span><span class="gv-social-short" aria-hidden="true">' . esc_html( $provider->name() ) . '</span></a>';
 		}
 		$html .= '<p class="gv-divider"><span>' . esc_html( 'register' === $intent ? __( 'o regístrate con tu correo', 'guia-viajero' ) : __( 'o entra con tu correo', 'guia-viajero' ) ) . '</span></p></div>';
 		return $html;
