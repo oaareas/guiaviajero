@@ -130,7 +130,7 @@ final class LoginScreen {
 		<aside class="gv-auth-aside" aria-label="<?php esc_attr_e( 'Guía Viajero para negocios', 'guia-viajero' ); ?>">
 			<a class="gv-auth-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<img src="<?php echo esc_url( self::logo_url() ); ?>" alt="" width="56" height="56">
-				<span><?php echo esc_html( self::brand() ); ?><small><?php esc_html_e( 'Quindío · Colombia', 'guia-viajero' ); ?></small></span>
+				<span><?php echo esc_html( self::brand() ); ?><small><?php esc_html_e( 'Tu brújula de viaje', 'guia-viajero' ); ?></small></span>
 			</a>
 			<div class="gv-auth-pitch">
 				<p class="gv-auth-kicker"><?php esc_html_e( 'Para negocios', 'guia-viajero' ); ?></p>
@@ -293,7 +293,7 @@ final class LoginScreen {
 		$errors = $this->errors( $errors );
 
 		login_header( __( 'Registra tu negocio', 'guia-viajero' ), '', $errors );
-		echo self::head( __( 'Registra tu negocio', 'guia-viajero' ), __( 'Crea tu cuenta y envía los datos de tu negocio. Lo revisamos antes de publicarlo.', 'guia-viajero' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo self::head( __( 'Registra tu negocio', 'guia-viajero' ), __( 'Crea tu cuenta y envía tu negocio. Lo revisamos antes de publicarlo.', 'guia-viajero' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo self::social( 'register' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		$this->form( $values, $errors );
 		echo '<p id="nav" class="gv-auth-switch">' . esc_html__( '¿Ya tienes cuenta?', 'guia-viajero' ) . ' <a href="' . esc_url( wp_login_url() ) . '">' . esc_html__( 'Entra aquí', 'guia-viajero' ) . '</a></p>';
@@ -323,12 +323,14 @@ final class LoginScreen {
 				<input type="email" name="user_email" id="user_email" class="input" value="<?php echo esc_attr( (string) $values['email'] ); ?>" autocomplete="email" inputmode="email" required maxlength="100"<?php echo $field( 'gv_email' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			</p>
 			<div class="user-pass-wrap">
-				<label for="gv_pass"><?php esc_html_e( 'Contraseña', 'guia-viajero' ); ?></label>
+				<div class="gv-label-row">
+					<label for="gv_pass"><?php esc_html_e( 'Contraseña', 'guia-viajero' ); ?></label>
+					<span class="gv-help" id="gv_pass_help"><?php esc_html_e( 'Mínimo 8 caracteres', 'guia-viajero' ); ?></span>
+				</div>
 				<div class="wp-pwd gv-pwd">
 					<input type="password" name="gv_pass" id="gv_pass" class="input password-input" autocomplete="new-password" required minlength="8" aria-describedby="gv_pass_help" spellcheck="false"<?php echo $field( 'gv_pass' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<button type="button" class="gv-pass-toggle" data-gv-toggle="gv_pass" aria-controls="gv_pass" aria-pressed="false" data-show-text="<?php esc_attr_e( 'Mostrar', 'guia-viajero' ); ?>" data-hide-text="<?php esc_attr_e( 'Ocultar', 'guia-viajero' ); ?>" hidden><?php esc_html_e( 'Mostrar', 'guia-viajero' ); ?></button>
 				</div>
-				<p class="gv-help" id="gv_pass_help"><?php esc_html_e( 'Mínimo 8 caracteres.', 'guia-viajero' ); ?></p>
 			</div>
 			<p class="gv-hp" aria-hidden="true">
 				<label for="gv_website"><?php esc_html_e( 'No llenes este campo', 'guia-viajero' ); ?></label>
@@ -359,7 +361,7 @@ final class LoginScreen {
 								'<a href="' . esc_url( $privacy ) . '" target="_blank" rel="noopener">' . esc_html__( 'política de tratamiento de datos', 'guia-viajero' ) . '</a>'
 							);
 						} else {
-							esc_html_e( 'Autorizo a Guía Viajero a usar estos datos para crear mi cuenta y contactarme sobre mi negocio (Ley 1581 de 2012).', 'guia-viajero' );
+							esc_html_e( 'Autorizo a Guía Viajero a tratar mis datos para gestionar mi cuenta y mi negocio (Ley 1581 de 2012).', 'guia-viajero' );
 						}
 						?>
 					</span>
